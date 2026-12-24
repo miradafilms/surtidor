@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Surtidor</title>
+<meta name="description" content="Dónde repostar más barato y abierto ahora, con precios oficiales.">
+<meta name="theme-color" content="#0f47e6"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<meta name="apple-mobile-web-app-title" content="Surtidor">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:'Red Hat Display';font-weight:500;src:url(f500.ttf)}@font-face{font-family:'Red Hat Display';font-weight:700;src:url(f700.ttf)}@font-face{font-family:'Red Hat Display';font-weight:800;src:url(f800.ttf)}@font-face{font-family:'Red Hat Display';font-weight:900;src:url(f900.ttf)}</style>
+<style>
+/* Azul de carretera a sangre, amarillo de marca vial solo para lo elegido, sin cajas */
+:root{color-scheme:light;--bg:#fff;--ink:#101114;--mut:#5d6068;--line:#ececee;--soft:#f2f2f3;--road:#0f47e6;--mark:#ffd60a;--down:#0a7a3f;--up:#c22a1e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0f12;--ink:#f5f5f6;--mut:#a2a5ad;--line:#24262b;--soft:#1d1f24;--road:#1238b8;--mark:#ffd60a;--down:#4fd08b;--up:#ff8a7d}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums;overflow-x:clip}
+button,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+h1,h2,p{margin:0}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.pr{font-weight:900;letter-spacing:-.025em;line-height:.8;white-space:nowrap}.pr sup{font-size:.5em;vertical-align:baseline;position:relative;top:-.62em;margin-left:.06em;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:100vh}
+.road{background:var(--road);color:#fff;padding:10px 20px 46px}
+.top{display:flex;align-items:center;gap:0}#live{font-size:14px;color:#ffffffd9;margin-top:10px}#ref.on svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#fuel{display:flex;flex:1}
+#fuel button{padding:0 11px;border-radius:22px;font-weight:700;color:#ffffffc7}
+#fuel [aria-pressed=true]{background:#fff;color:#0f47e6}
+.ic{width:44px;height:44px;flex:none;border-radius:50%}.ic svg{display:block;margin:auto}
+.ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+#hero{padding-top:16px;min-height:268px}
+#hero .tag{font-weight:700;color:var(--mark)}
+#hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+#hero .ad{color:#ffffffd9;margin-top:4px}
+.pl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 20px}
+.pl .pr{font-size:27vw}@media(min-width:534px){.pl .pr{font-size:144px}}
+.dir{text-align:center;font-weight:800;font-size:18px;white-space:nowrap}
+.dir svg{width:54px;height:54px;display:block;margin:0 auto 4px;border-radius:50%;background:#ffffff26;padding:13px}
+#hero .t{line-height:1.45}#hero .t b{font-weight:800}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:18px;border-radius:28px;background:var(--mark);color:#101114;font-weight:800;font-size:18px;text-decoration:none}
+.go:active{transform:scale(.98)}.road .go:focus-visible{outline-color:#fff}
+#ch{margin-top:30px;font-weight:700}
+#way{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:12px -6px 0;position:relative}
+#way::before{content:'';position:absolute;left:6px;right:6px;top:50px;height:4px;border-radius:2px;background:#ffffff40}
+#way button>span{display:grid;grid-template-rows:36px 32px 24px;justify-items:center;align-items:center}#way button{position:relative;padding:0;min-height:92px;font-weight:500;font-size:15px;color:#ffffffe0}
+#way b{font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff}#way i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--road)}
+#way [aria-pressed=true] b{background:var(--mark);color:#101114;border-radius:10px;padding:5px 8px 3px}#way [aria-pressed=true] i{background:var(--mark);width:22px;height:22px}
+.km{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:700}
+.km output{font-size:26px;font-weight:900;letter-spacing:-.02em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p),#ffffff40 var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p),#ffffff40 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0005}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0005}
+</style>
+<div id="app">
+<section class="road">
+ <div class="top"><div id="fuel" role="group" aria-label="Carburante"></div><button class="ic" id="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" stroke-linejoin="round"/></svg></button><button class="ic" id="cfg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m6 0h1M4 17h1m6 0h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+ <p id="live"></p>
+ <div id="hero" aria-live="polite">Cargando precios</div>
+ <p id="ch"></p><div id="way" role="group" aria-labelledby="ch"></div>
+ <div class="km"><label for="k" id="tl"></label><input type="range" id="k" min="10" max="150" step="10"><output id="kml" for="k"></output></div>
+</section>
+<style>
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;padding:22px 20px 40px;position:relative}
+.chips{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.chips::-webkit-scrollbar{display:none}
+#sort{display:flex}#sort button+button{margin-left:8px}.chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--soft);font-weight:700}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#list{list-style:none;margin:10px 0 0;padding:0}
+#list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.row{flex:1;text-align:left;padding:16px 0}.row>span{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-gap:14px;align-items:center}
+.row b{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.row small{display:block;font-size:15px;color:var(--mut);margin-top:2px}.row small.x{color:var(--up)}
+.row .pr{font-size:32px}.on .row .pr{background:var(--mark);color:#101114;padding:12px 10px 8px;border-radius:12px;margin-right:-6px}
+.fav{width:44px;margin-left:4px;margin-right:-12px}.fav svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:var(--mut);stroke-width:2;stroke-linejoin:round}.fav[aria-pressed=true] svg{fill:var(--ink);stroke:var(--ink)}
+#op{margin-right:16px}#op[aria-pressed=true]{background:var(--road);color:#fff}#op[aria-pressed=true]::before{content:'';display:inline-block;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-1px);margin-right:10px}
+#more{width:100%;margin-top:18px;min-height:52px;border-radius:26px;background:var(--soft);font-weight:800}#more[hidden]{display:none}
+#src{font-size:14px;color:var(--mut);margin-top:18px}#empty{padding:26px 0}
+#way[hidden],#ch[hidden]{display:none}
+dialog{border:0;padding:24px 20px 28px;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;max-height:88vh;overflow:auto}
+dialog::backdrop{background:#000a}dialog h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;font-weight:700}
+.f select{height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 14px;font-size:16px;max-width:62%}
+#con{width:92px;height:48px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:800 18px "Red Hat Display",sans-serif;text-align:center}.st{display:flex;align-items:center;font-weight:800}.st button{width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:24px}.st output{width:92px;text-align:center}
+#note{font-size:14px;color:var(--mut);margin:10px 0 18px}#ok{width:100%;min-height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:800}
+@media(min-width:900px){#app{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr)}.road{padding:20px 36px;position:sticky;top:0;height:100vh;overflow:auto}.sheet{margin:0;border-radius:0;padding:24px 48px}.sheet>*{max-width:680px}.pl .pr{font-size:140px}dialog{margin:auto;border-radius:28px}}
+</style>
+<section class="sheet">
+ <div class="chips"><button id="op"></button><div id="sort" role="group" aria-label="Ordenar"></div></div>
+ <ul id="list"></ul><p id="empty" hidden></p><button id="more"></button>
+</section>
+</div>
+<style>
+.road{padding:4px 18px 36px}#live{margin-top:0;font-size:13px}#fuel button{font-size:15px;min-height:38px;border-radius:19px}.top{min-height:46px}.ic svg{width:21px;height:21px}
+#hero{padding-top:8px;min-height:0}#hero .tag{font-size:14px}#hero h1{font-size:22px;margin:0}#hero .ad{font-size:14px;margin:0}
+.pl{margin:16px 0 14px;align-items:center}.pl .pr{font-size:19.5vw}@media(min-width:534px){.pl .pr{font-size:104px}}
+.dir{font-size:16px;position:relative}.dir svg{width:42px;height:42px;padding:10px;margin-bottom:3px}.dir i{position:absolute;top:-13px;left:0;right:0;font:700 13px "Red Hat Display",sans-serif;color:#ffffffd9}
+#hero .t{font-size:14px;line-height:1.4}.go{min-height:46px;margin-top:12px;font-size:16px;border-radius:23px}
+#ch{margin-top:16px;font-size:14px}#way{margin-top:4px}#way::before{top:41px;height:3px}#way button{min-height:74px;font-size:13px}#way button>span{grid-template-rows:30px 24px 20px}#way b{font-size:16px}#way i{width:12px;height:12px}#way [aria-pressed=true] i{width:17px;height:17px}#way [aria-pressed=true] b{padding:4px 7px 2px;border-radius:8px}
+.km{align-items:center;margin-top:6px;font-size:14px}.km label,.km output{flex:none;white-space:nowrap}.km output{font-size:19px;min-width:62px;text-align:right}.km input{flex:1;margin:0 12px}
+input[type=range]::-webkit-slider-runnable-track{height:6px}input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9px}
+.chips{margin:0 -18px;padding:0 18px}.sheet{border-radius:22px 22px 0 0;margin-top:-24px;padding:14px 18px 28px}.chips button{min-height:38px;padding:0 13px;font-size:14px;border-radius:19px}
+#list{margin-top:4px}.row{padding:9px 0}.row b{font-size:16px}.row small{font-size:13px;margin-top:0}.row .pr{font-size:25px}.on .row .pr{padding:9px 8px 6px;border-radius:9px}.fav svg{width:19px;height:19px}#more{min-height:44px;font-size:15px;margin-top:12px}
+dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padding:7px 0;font-size:15px}.f select,#con{height:42px;border-radius:12px}.st button{width:42px;height:42px;min-height:42px;font-size:20px}#note{font-size:13px;margin:8px 0 12px}#ok{min-height:46px}
+</style>
+<dialog id="dlg" aria-labelledby="ds"><h2 id="ds"></h2>
+ <div class="f"><label for="from" id="lf"></label><select id="from"></select></div>
+ <div class="f"><span id="tf"></span><div class="st"><button id="lm">−</button><output id="lit"></output><button id="lp">+</button></div></div>
+ <div class="f"><label for="con" id="tc"></label><input id="con" inputmode="decimal" autocomplete="off" maxlength="4"></div>
+ <div class="f"><label for="appsel" id="tw"></label><select id="appsel"><option value="gm">Google Maps<option value="om">Organic Maps<option value="geo" id="og"></select></div>
+ <div class="f"><label for="lang" id="tg"></label><select id="lang"><option value="es">Castellano<option value="eu">Euskara<option value="ca">Català<option value="gl">Galego<option value="en">English<option value="fr">Français</select></div>
+ <p id="note"></p><button id="ok"></button></dialog>
+<script>
+(async () => {
+  const T = { "es": { "lang": "Idioma", "F": ["95", "98", "Diésel", "GLP"], "O": ["Compensa", "Precio", "Cerca", "Favoritas"], "inc": "por {n} litros, viaje incluido", "less": "{n} € menos que la media", "no": "Ir más lejos no compensa", "fill": "Voy a repostar", "lit": "litros", "tot": "Total", "c": "cént.", "fo": "Seguir", "m": "Menos litros", "M": "Más litros", "empty": "Marca una gasolinera con la estrella para seguirla aquí.", "note": "Precios oficiales del Ministerio, que los renueva cada hora. Los km son en línea recta y con 60 de autonomía busca solo hasta 36, para dejar margen. Los horarios no tienen en cuenta festivos. Tu ubicación no sale del móvil. No la uses conduciendo.", "from": "Desde", "ch": "La más barata de cada tramo", "more": "Ver las {n}", "none": "No hay ninguna a tu alcance con este carburante. Prueba con otro, o mira también las cerradas.", "left": "Me quedan", "alc": "A tu alcance", "only": "Abiertas", "o24": "Abierta 24 horas", "ou": "Abierta hasta las {n}", "cl": "Cerrada, abre a las {n}", "cx": "Cerrada", "go": "Ir con {n}", "with": "Abrir con", "isn": "También es la más cercana", "best": "La que más compensa", "set": "Ajustes", "done": "Listo", "lim": "Tu límite", "mb": "{n} € más que la mejor", "ncost": "Ir a la más cercana cuesta {n} € más", "gps": "Mi ubicación", "wait": "Buscando tu ubicación", "nol": "No tengo tu ubicación. Activa el GPS y da permiso, o elige una ciudad en Ajustes.", "pd": "Precios del {n}", "pu": "Actualizando precios", "pf": "No he podido actualizar. Precios del {n}", "ref": "Actualizar precios", "ahead": "Solo lo que tienes por delante", "con": "Mi consumo, L/100 km", "geo": "Otra app" }, "eu": { "lang": "Hizkuntza", "F": ["95", "98", "Diesela", "GLP"], "O": ["Merezi du", "Prezioa", "Gertu", "Gogokoak"], "inc": "{n} litro, joan-etorria barne", "less": "Batez bestekoa baino {n} € gutxiago", "no": "Urrunago joateak ez du merezi", "fill": "Hartuko dut", "lit": "litro", "tot": "Guztira", "c": "zent.", "fo": "Jarraitu", "m": "Litro gutxiago", "M": "Litro gehiago", "empty": "Markatu gasolindegi bat izarrarekin, hemen jarraitzeko.", "note": "Ministerioaren prezio ofizialak, orduro berrituak. Kilometroak lerro zuzenean dira, eta 60ko autonomiarekin 36ra arte bilatzen du, tartea uzteko. Ordutegiek ez dituzte jaiegunak kontuan hartzen. Zure kokapena ez da mugikorretik ateratzen. Ez erabili gidatzen ari zarela.", "from": "Nondik", "ch": "Tarte bakoitzeko merkeena", "more": "Ikusi {n}ak", "none": "Ez dago bat ere zure eskura erregai honekin. Probatu beste bat, edo ikusi itxitakoak ere.", "left": "Geratzen zait", "alc": "Zure eskura", "only": "Irekita", "o24": "24 orduz irekita", "ou": "Irekita {n} arte", "cl": "Itxita, irekiera: {n}", "cx": "Itxita", "go": "Joan: {n}", "with": "Ireki honekin", "isn": "Gertukoena ere bada", "best": "Gehien merezi duena", "set": "Ezarpenak", "done": "Eginda", "lim": "Zure muga", "mb": "Onena baino {n} € gehiago", "ncost": "Gertukoenera joateak {n} € gehiago balio du", "gps": "Nire kokapena", "wait": "Zure kokapena bilatzen", "nol": "Ez daukat zure kokapena. Piztu GPSa eta eman baimena, edo aukeratu hiri bat Ezarpenetan.", "pd": "Prezioak: {n}", "pu": "Prezioak eguneratzen", "pf": "Ezin izan dut eguneratu. Prezioak: {n}", "ref": "Eguneratu prezioak", "ahead": "Aurrean duzuna bakarrik", "con": "Nire kontsumoa, L/100 km", "geo": "Beste aplikazio bat" }, "ca": { "lang": "Idioma", "F": ["95", "98", "Dièsel", "GLP"], "O": ["Compensa", "Preu", "A prop", "Preferides"], "inc": "per {n} litres, viatge inclòs", "less": "{n} € menys que la mitjana", "no": "Anar més lluny no surt a compte", "fill": "Vull posar", "lit": "litres", "tot": "Total", "c": "cènt.", "fo": "Segueix", "m": "Menys litres", "M": "Més litres", "empty": "Marca una benzinera amb l'estrella per seguir-la aquí.", "note": "Preus oficials del Ministeri, que els renova cada hora. Els km són en línia recta i amb 60 d'autonomia busca només fins a 36, per deixar marge. Els horaris no tenen en compte els festius. La teva ubicació no surt del mòbil. No la facis servir conduint.", "from": "Des de", "ch": "La més barata de cada tram", "more": "Mostra les {n}", "none": "No n'hi ha cap al teu abast amb aquest combustible. Prova'n un altre o mira també les tancades.", "left": "Em queden", "alc": "Al teu abast", "only": "Obertes", "o24": "Oberta 24 hores", "ou": "Oberta fins a les {n}", "cl": "Tancada, obre a les {n}", "cx": "Tancada", "go": "Anar-hi amb {n}", "with": "Obrir amb", "isn": "També és la més propera", "best": "La que més compensa", "set": "Configuració", "done": "Fet", "lim": "El teu límit", "mb": "{n} € més que la millor", "ncost": "Anar a la més propera costa {n} € més", "gps": "La meva ubicació", "wait": "Buscant la teva ubicació", "nol": "No tinc la teva ubicació. Activa el GPS i dona permís, o tria una ciutat a Configuració.", "pd": "Preus del {n}", "pu": "Actualitzant preus", "pf": "No he pogut actualitzar. Preus del {n}", "ref": "Actualitza els preus", "ahead": "Només el que tens al davant", "con": "El meu consum, L/100 km", "geo": "Una altra app" }, "gl": { "lang": "Idioma", "F": ["95", "98", "Diésel", "GLP"], "O": ["Compensa", "Prezo", "Preto", "Favoritas"], "inc": "por {n} litros, viaxe incluída", "less": "{n} € menos ca a media", "no": "Ir máis lonxe non compensa", "fill": "Vou repostar", "lit": "litros", "tot": "Total", "c": "cént.", "fo": "Seguir", "m": "Menos litros", "M": "Máis litros", "empty": "Marca unha gasolineira coa estrela para seguila aquí.", "note": "Prezos oficiais do Ministerio, que os renova cada hora. Os km son en liña recta e con 60 de autonomía busca só ata 36, para deixar marxe. Os horarios non teñen en conta os festivos. A túa localización non sae do móbil. Non a uses conducindo.", "from": "Desde", "ch": "A máis barata de cada tramo", "more": "Ver as {n}", "none": "Non hai ningunha ao teu alcance con este combustible. Proba con outro ou mira tamén as pechadas.", "left": "Quédanme", "alc": "Ao teu alcance", "only": "Abertas", "o24": "Aberta 24 horas", "ou": "Aberta ata as {n}", "cl": "Pechada, abre ás {n}", "cx": "Pechada", "go": "Ir con {n}", "with": "Abrir con", "isn": "Tamén é a máis próxima", "best": "A que máis compensa", "set": "Axustes", "done": "Feito", "lim": "O teu límite", "mb": "{n} € máis ca a mellor", "ncost": "Ir á máis próxima custa {n} € máis", "gps": "A miña localización", "wait": "Buscando a túa localización", "nol": "Non teño a túa localización. Activa o GPS e dá permiso, ou escolle unha cidade en Axustes.", "pd": "Prezos do {n}", "pu": "Actualizando prezos", "pf": "Non puiden actualizar. Prezos do {n}", "ref": "Actualizar prezos", "ahead": "Só o que tes por diante", "con": "O meu consumo, L/100 km", "geo": "Outra app" }, "en": { "lang": "Language", "F": ["95", "98", "Diesel", "LPG"], "O": ["Best value", "Price", "Nearest", "Saved"], "inc": "for {n} litres, trip included", "less": "{n} € less than average", "no": "Going further isn't worth it", "fill": "I'll fill up", "lit": "litres", "tot": "Total", "c": "cents", "fo": "Follow", "m": "Fewer litres", "M": "More litres", "empty": "Tap the star on a station to follow it here.", "note": "Official ministry prices, renewed hourly. Distances are in a straight line, and with 60 km left it only searches up to 36 to leave a margin. Opening hours ignore public holidays. Your location never leaves the phone. Don't use it while driving.", "from": "From", "ch": "Cheapest on each stretch", "more": "Show all {n}", "none": "None within reach with this fuel. Try another, or include closed ones.", "left": "I have left", "alc": "Within reach", "only": "Open now", "o24": "Open 24 hours", "ou": "Open until {n}", "cl": "Closed, opens at {n}", "cx": "Closed", "go": "Go with {n}", "with": "Open with", "isn": "Also the nearest one", "best": "Best value", "set": "Settings", "done": "Done", "lim": "Your limit", "mb": "{n} € more than the best", "ncost": "The nearest one costs {n} € more", "gps": "My location", "wait": "Finding your location", "nol": "I don't have your location. Turn on GPS and allow access, or pick a city in Settings.", "pd": "Prices from {n}", "pu": "Updating prices", "pf": "Couldn't update. Prices from {n}", "ref": "Update prices", "ahead": "Only what's ahead of you", "con": "My usage, L/100 km", "geo": "Another app" }, "fr": { "lang": "Langue", "F": ["95", "98", "Diesel", "GPL"], "O": ["Rentable", "Prix", "Proche", "Favoris"], "inc": "pour {n} litres, trajet compris", "less": "{n} € de moins que la moyenne", "no": "Aller plus loin n'en vaut pas la peine", "fill": "Je vais prendre", "lit": "litres", "tot": "Total", "c": "cent.", "fo": "Suivre", "m": "Moins de litres", "M": "Plus de litres", "empty": "Touchez l'étoile d'une station pour la suivre ici.", "note": "Prix officiels du ministère, renouvelés chaque heure. Les km sont à vol d'oiseau ; avec 60 km d'autonomie, la recherche s'arrête à 36. Les horaires ignorent les jours fériés. Votre position ne quitte pas le téléphone. Ne l'utilisez pas en conduisant.", "from": "Depuis", "ch": "La moins chère de chaque tronçon", "more": "Voir les {n}", "none": "Aucune à votre portée avec ce carburant. Essayez-en un autre ou affichez aussi les fermées.", "left": "Il me reste", "alc": "À votre portée", "only": "Ouvertes", "o24": "Ouverte 24 h/24", "ou": "Ouverte jusqu'à {n}", "cl": "Fermée, ouvre à {n}", "cx": "Fermée", "go": "Y aller avec {n}", "with": "Ouvrir avec", "isn": "C'est aussi la plus proche", "best": "La plus rentable", "set": "Réglages", "done": "Terminé", "lim": "Votre limite", "mb": "{n} € de plus que la meilleure", "ncost": "Aller à la plus proche coûte {n} € de plus", "gps": "Ma position", "wait": "Recherche de votre position", "nol": "Je n'ai pas votre position. Activez le GPS et autorisez l'accès, ou choisissez une ville dans Réglages.", "pd": "Prix du {n}", "pu": "Mise à jour des prix", "pf": "Mise à jour impossible. Prix du {n}", "ref": "Actualiser les prix", "ahead": "Seulement devant vous", "con": "Ma conso, L/100 km", "geo": "Une autre appli" } };
+  const N = window.N || null, get = (u) => fetch(u==="live"||u==="seed.json"?"precios.json":u,{cache:"no-cache"}).then((q) => {
+    if (!q.ok) throw new Error(q.headers.get("X-Error") || q.status);
+    return q;
+  });
+  let DATA = await get("cache.json").then((q) => q.json()).catch(() => get("seed.json").then((q) => q.json()));
+  const PL = [["Albacete", 39, -1.874], ["Alicante", 38.36, -0.5], ["Almería", 36.846, -2.443], ["Ávila", 40.662, -4.679], ["Badajoz", 38.884, -6.965], ["Barcelona", 41.406, 2.171], ["Bilbao", 43.265, -2.924], ["Burgos", 42.361, -3.695], ["Cáceres", 39.468, -6.377], ["Cádiz", 36.502, -6.271], ["Castellón", 39.98, -0.048], ["Ciudad Real", 38.984, -3.925], ["Córdoba", 37.892, -4.765], ["Coruña", 43.351, -8.419], ["Cuenca", 40.059, -2.134], ["Donostia", 43.302, -1.971], ["Gijón", 43.53, -5.689], ["Girona", 41.97, 2.811], ["Granada", 37.191, -3.611], ["Guadalajara", 40.635, -3.183], ["Huelva", 37.27, -6.939], ["Huesca", 42.132, -0.417], ["Jaén", 37.79, -3.779], ["León", 42.586, -5.582], ["Lleida", 41.615, 0.633], ["Logroño", 42.459, -2.417], ["Lugo", 43.035, -7.564], ["Madrid", 40.405, -3.671], ["Málaga", 36.707, -4.468], ["Murcia", 37.991, -1.137], ["Ourense", 42.342, -7.865], ["Oviedo", 43.371, -5.833], ["Palencia", 42.008, -4.52], ["Pamplona", 42.814, -1.656], ["Pontevedra", 42.432, -8.636], ["Salamanca", 40.958, -5.673], ["Santander", 43.454, -3.837], ["Segovia", 40.931, -4.111], ["Sevilla", 37.393, -5.958], ["Soria", 41.77, -2.481], ["Tarragona", 41.124, 1.226], ["Teruel", 40.357, -1.117], ["Toledo", 39.869, -3.973], ["Valencia", 39.465, -0.381], ["Valladolid", 41.632, -4.726], ["Vigo", 42.221, -8.719], ["Vitoria", 42.855, -2.694], ["Zamora", 41.514, -5.746], ["Zaragoza", 41.65, -0.89]];
+  const $ = (i) => document.getElementById(i), FU = ["g95", "g98", "die", "glp"], O = ["cost", "price", "km", "fav"], nl = (navigator.language || "es").slice(0, 2);
+  let st = { g: T[nl] ? nl : "es", f: "g95", o: "cost", l: 50, k: 60, op: 1, a: "gm", sel: null, fav: [], from: -1, c: 7, at: null }, open = false;
+  try {
+    st = { ...st, ...JSON.parse(localStorage.getItem("surtidor") || "{}") };
+  } catch {
+  }
+  const t = (k, n) => {
+    const v = T[st.g][k];
+    return n == null ? v : v.replace("{n}", n);
+  };
+  const num = (v, d) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pr = (v) => {
+    const q = num(v, 3);
+    return `<span class="pr">${q.slice(0, -1)}<sup>${q.slice(-1)}</sup></span>`;
+  };
+  const rad = Math.PI / 180, dist = (a, b, c, d) => 12742 * Math.asin(Math.sqrt(Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2));
+  let S = [];
+  const mk = () => {
+    S = DATA.rows.map((a) => ({ i: a[3] + "," + a[4], n: a[0], d: a[1], m: a[2], la: a[3], lo: a[4], p: a.slice(5, 9), h: a[9] }));
+    pos = null;
+    clean();
+  };
+  const L = (x) => x.p[FU.indexOf(st.f)], cost = (x) => st.l * L(x) + x.km * 2 * st.c / 100 * L(x);
+  let DW = 0, NOW = 0, pos = null;
+  const memo = /* @__PURE__ */ new Map(), clean = () => {
+    memo.clear();
+    for (const x of S) x.s = void 0;
+  }, stat = (x) => {
+    if (x.s === void 0) {
+      if (!memo.has(x.h)) memo.set(x.h, status(x.h));
+      x.s = memo.get(x.h);
+    }
+    return x.s;
+  };
+  const clock = () => {
+    const pp = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(/* @__PURE__ */ new Date()).map((q) => [q.type, q.value]));
+    DW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(pp.weekday), NOW = +pp.hour * 60 + +pp.minute;
+  };
+  clock();
+  const mn = (q) => {
+    const [a, b] = q.split(":");
+    return +a * 60 + +b;
+  }, hm = (q) => `${Math.floor(q / 60) % 24}:${String(q % 60).padStart(2, "0")}`;
+  function status(h) {
+    const W = Array.from({ length: 7 }, () => []);
+    for (const g of h.split("; ")) {
+      const [d, ...z] = g.split(": "), v = z.join(": "), [a, b = a] = d.split("-").map((q) => "LMXJVSD".indexOf(q));
+      if (a < 0 || b < 0 || !v) return null;
+      const sl = v === "24H" ? [[0, 1440]] : v.split(" y ").map((q) => q.split("-").map(mn));
+      if (sl.flat().some(isNaN)) return null;
+      for (let i = a; ; i = (i + 1) % 7) {
+        W[i].push(...sl.map(([s, e]) => [s, e === 1439 ? 1440 : e <= s ? e + 1440 : e]));
+        if (i === b) break;
+      }
+    }
+    const L2 = [];
+    for (let i = -1; i < 7; i++) for (const [s, e] of W[(DW + i + 7) % 7]) L2.push([s + i * 1440, e + i * 1440]);
+    L2.sort((a, b) => a[0] - b[0]);
+    const M = [];
+    for (const q of L2) {
+      const p = M[M.length - 1];
+      p && q[0] - p[1] <= 1 ? p[1] = Math.max(p[1], q[1]) : M.push([...q]);
+    }
+    const o = M.find((q) => q[0] <= NOW && NOW < q[1]);
+    if (o) return { o: 1, till: o[1] - NOW > 1440 ? null : o[1] };
+    const n = M.find((q) => q[0] > NOW);
+    return { o: 0, at: n && n[0] - NOW < 1440 ? n[0] : null };
+  }
+  mk();
+  const stx = (x) => !stat(x) ? x.h : x.s.o ? x.s.till == null ? t("o24") : t("ou", hm(x.s.till)) : x.s.at == null ? t("cx") : t("cl", hm(x.s.at));
+  const APP = { gm: ["Google Maps", (x) => `https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}&travelmode=driving`], om: ["Organic Maps", (x) => `https://omaps.app/v2/nav?origin=currentLocation&destination=${x.la},${x.lo}&destination_name=${encodeURIComponent(x.n)}`], geo: ["", (x) => `geo:${x.la},${x.lo}?q=${x.la},${x.lo}(${encodeURIComponent(x.n)})`] };
+  const an = () => st.a === "geo" ? t("geo").toLowerCase() : APP[st.a][0];
+  let loc = st.at, ls = "", hx = 0, hy = 0, ht = 0, busy = false, fail = false;
+  const hd = () => st.from < 0 && Date.now() - ht < 3e5 ? Math.atan2(hx, hy) / rad : null, turn = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+  let near = [], best = null, cur = null;
+  const seg = (id, v, lab, k) => {
+    const el = $(id);
+    if (!el.children.length) {
+      el.innerHTML = v.map((q) => `<button data-v="${q}"></button>`).join("");
+      el.onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) {
+          st[k] = b.dataset.v;
+          open = false;
+          if (k === "f") st.sel = null;
+          all();
+        }
+      };
+    }
+    [...el.children].forEach((b, i) => {
+      b.textContent = lab[i];
+      b.setAttribute("aria-pressed", b.dataset.v == st[k]);
+    });
+  };
+  function way() {
+    const n = 5, w = st.k * 0.6 / n, B = [];
+    for (const x of near) {
+      const k = Math.min(n - 1, Math.floor(x.km / w)), m = B[k];
+      if (!m || L(x) < L(m) || L(x) === L(m) && x.km < m.km) B[k] = x;
+    }
+    if (best) {
+      const k = Math.min(n - 1, Math.floor(best.km / w));
+      B[k] = best;
+    }
+    const l = B.filter(Boolean);
+    $("ch").hidden = $("way").hidden = l.length < 2;
+    $("ch").textContent = t("ch");
+    $("way").innerHTML = l.map((x) => `<button data-s="${x.i}" aria-pressed="${x === cur}" aria-label="${x.n}, ${num(L(x), 3)} €, ${num(x.km, 0)} km"><span><b>${num(L(x), 3)}</b><i></i><span>${num(x.km, x.km < 10 ? 1 : 0)} km</span></span></button>`).join("");
+  }
+  function all() {
+    document.documentElement.lang = st.g;
+    for (const [i, k] of [["tl", "left"], ["tf", "fill"], ["note", "note"], ["tc", "con"], ["lf", "from"], ["tw", "with"], ["tg", "lang"], ["ds", "set"], ["ok", "done"], ["op", "only"]]) $(i).textContent = t(k);
+    $("cfg").setAttribute("aria-label", t("set"));
+    $("lm").setAttribute("aria-label", t("m"));
+    $("lp").setAttribute("aria-label", t("M"));
+    $("from").value = st.from;
+    $("from").options[0].textContent = t("gps");
+    $("og").textContent = t("geo");
+    $("ref").setAttribute("aria-label", t("ref"));
+    $("ref").className = busy ? "ic on" : "ic";
+    if (document.activeElement !== $("con")) $("con").value = num(st.c, st.c % 1 ? 1 : 0);
+    $("live").textContent = busy ? t("pu") : t(fail ? "pf" : "pd", DATA.t);
+    const H = hd();
+    $("lang").value = st.g;
+    $("appsel").value = st.a;
+    $("lit").textContent = st.l + " " + t("lit");
+    $("k").value = st.k;
+    $("k").style.setProperty("--p", (st.k - 10) / 1.4 + "%");
+    $("kml").textContent = st.k + " km";
+    $("op").setAttribute("aria-pressed", !!+st.op);
+    seg("fuel", FU, t("F"), "f");
+    seg("sort", O, t("O"), "o");
+    const c = st.from < 0 ? loc && ["", ...loc] : PL[st.from];
+    if (!c) {
+      near = [];
+      best = cur = null;
+      $("hero").innerHTML = `<h1>${t(ls ? "nol" : "wait")}</h1>`;
+      $("list").innerHTML = "";
+      $("more").hidden = $("empty").hidden = true;
+      way();
+      return;
+    }
+    if (pos !== c[1] + "," + c[2]) {
+      pos = c[1] + "," + c[2];
+      for (const x of S) {
+        x.km = dist(c[1], c[2], x.la, x.lo);
+        x.a = Math.atan2((x.lo - c[2]) * Math.cos(c[1] * rad), x.la - c[1]) / rad;
+      }
+    }
+    const has = S.filter(L);
+    near = has.filter((x) => x.km <= st.k * 0.6 && (H == null || x.km < 1 || turn(x.a, H) < 100) && (!+st.op || !stat(x) || x.s.o));
+    best = near.length ? near.reduce((m, x) => cost(x) < cost(m) ? x : m) : null;
+    cur = has.find((x) => x.i === st.sel) || best;
+    if (cur) {
+      const cl = best && near.reduce((m, x) => x.km < m.km - 0.05 ? x : m, best), d = best ? cost(cur) - cost(best) : 0;
+      const line = cur === best ? cl === best ? t("isn") : t("ncost", num(Math.max(0, cost(cl) - cost(best)), 2)) : best ? t("mb", num(Math.max(0, d), 2)) : "";
+      $("hero").innerHTML = `<p class="tag">${cur === best ? t("best") : H != null ? t("ahead") : "&nbsp;"}</p><h1>${cur.n}</h1><p class="ad">${cur.d}, ${cur.m}</p><div class="pl">${pr(L(cur))}<div class="dir">${H == null ? "<i>N</i>" : ""}<svg viewBox="0 0 40 40" aria-hidden="true"><path style="transform:rotate(${cur.a - (H || 0)}deg);transform-origin:center" d="M20 2 35 36 20 28 5 36Z" fill="#fff"/></svg>${num(cur.km, 1)} km</div></div><p class="t"><b>${stx(cur)}</b><br>${num(cost(cur), 2)} € ${t("inc", st.l)}<br>${line}</p><a class="go" target="_blank" rel="noopener" href="${APP[st.a][1](cur)}">${t("go", an())}</a>`;
+    } else $("hero").innerHTML = `<h1>${t("none")}</h1>`;
+    let l = st.o === "fav" ? has.filter((x) => st.fav.includes(x.i)) : [...near];
+    l.sort(st.o === "km" ? (p, q) => p.km - q.km : st.o === "price" ? (p, q) => L(p) - L(q) || p.km - q.km : (p, q) => cost(p) - cost(q));
+    $("empty").hidden = l.length || st.o !== "fav";
+    $("empty").textContent = t("empty");
+    $("more").hidden = open || l.length <= 8;
+    $("more").textContent = t("more", l.length);
+    if (!open) l = l.slice(0, 8);
+    $("list").innerHTML = l.map((x) => `<li class="${x === cur ? "on" : ""}"><button class="row" data-s="${x.i}" aria-pressed="${x === cur}"><span><span><b>${x.n}</b><small>${x.d}, ${x.m}</small><small class="${stat(x) && !x.s.o ? "x" : ""}">${num(x.km, 1)} km, ${stx(x)[0].toLowerCase() + stx(x).slice(1)}</small></span>${pr(L(x))}</span></button><button class="fav" data-f="${x.i}" aria-pressed="${st.fav.includes(x.i)}" aria-label="${t("fo")} ${x.n}, ${x.d}"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8Z"/></svg></button></li>`).join("");
+    way();
+    try {
+      localStorage.setItem("surtidor", JSON.stringify(st));
+    } catch {
+    }
+  }
+  $("from").innerHTML = '<option value="-1"></option>' + PL.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("");
+  $("from").onchange = (e) => {
+    st.from = +e.target.value;
+    st.sel = null;
+    open = false;
+    all();
+  };
+  $("lang").onchange = (e) => {
+    st.g = e.target.value;
+    all();
+  };
+  $("appsel").onchange = (e) => {
+    st.a = e.target.value;
+    all();
+  };
+  let fr = 0;
+  $("k").oninput = (e) => {
+    st.k = +e.target.value;
+    st.sel = null;
+    open = false;
+    $("kml").textContent = st.k + " km";
+    if (!fr) fr = requestAnimationFrame(() => {
+      fr = 0;
+      all();
+    });
+  };
+  $("op").onclick = () => {
+    st.op = +st.op ? 0 : 1;
+    st.sel = null;
+    open = false;
+    all();
+  };
+  $("lm").onclick = () => {
+    st.l = Math.max(10, st.l - 5);
+    all();
+  };
+  $("lp").onclick = () => {
+    st.l = Math.min(100, st.l + 5);
+    all();
+  };
+  $("cfg").onclick = () => $("dlg").showModal();
+  $("ok").onclick = () => $("dlg").close();
+  $("dlg").onclick = (e) => {
+    if (e.target === $("dlg")) $("dlg").close();
+  };
+  $("more").onclick = () => {
+    open = true;
+    all();
+  };
+  $("list").onclick = (e) => {
+    var _a;
+    const b = e.target.closest("button");
+    if (!b) return;
+    const f = b.dataset.f;
+    if (f) {
+      st.fav = st.fav.includes(f) ? st.fav.filter((z) => z !== f) : [...st.fav, f];
+      all();
+      (_a = document.querySelector(`[data-f="${f}"]`)) == null ? void 0 : _a.focus({ preventScroll: true });
+    } else {
+      st.sel = b.dataset.s;
+      all();
+      if (innerWidth < 900) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    }
+  };
+  $("way").onclick = (e) => {
+    var _a;
+    const b = e.target.closest("button");
+    if (b) {
+      st.sel = b.dataset.s;
+      all();
+      (_a = document.querySelector(`#way [data-s="${st.sel}"]`)) == null ? void 0 : _a.focus({ preventScroll: true });
+    }
+  };
+  $("con").oninput = (e) => {
+    const v = parseFloat(e.target.value.replace(",", "."));
+    if (v >= 1 && v <= 40) {
+      st.c = v;
+      all();
+    }
+  };
+  $("con").onblur = () => all();
+  let drawn = 0, dl = null, touch = false;
+  addEventListener("pointerdown", () => touch = true, true);
+  for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => touch = false, true);
+  window.onLoc = (la, lo, v, b) => {
+    ls = "";
+    loc = [la, lo];
+    st.at = loc;
+    if (v > 4 && b >= 0) {
+      if (Date.now() - ht > 3e5) hx = hy = 0;
+      hx = hx * 0.94 + Math.sin(b * rad);
+      hy = hy * 0.94 + Math.cos(b * rad);
+      ht = Date.now();
+    }
+    if (st.from < 0 && !touch && !$("dlg").open && (!dl || dist(dl[0], dl[1], la, lo) > 0.05 && Date.now() - drawn > 4e3)) {
+      dl = loc;
+      drawn = Date.now();
+      clock();
+      clean();
+      all();
+    }
+  };
+  window.onNoLoc = () => {
+    ls = "no";
+    if (!loc) all();
+  };
+  const age = () => {
+    const m = /(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/.exec(DATA.t);
+    return m ? (Date.now() - new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5])) / 6e4 : 1e9;
+  };
+  async function refresh(force) {
+    if (busy || !force && age() < (N && N.metered() ? 180 : 65)) return;
+    busy = true;
+    fail = false;
+    all();
+    try {
+      DATA = await get("live").then((q) => q.json());
+      clock();
+      mk();
+    } catch (x) {
+      fail = true;
+      console.error("live", x && x.message);
+    }
+    busy = false;
+    all();
+  }
+  $("ref").onclick = () => refresh(true);
+  window.onResume = () => {
+    clock();
+    mk();
+    all();
+    refresh(false);
+  };
+  window.onBack = () => {
+    if ($("dlg").open) {
+      $("dlg").close();
+      return true;
+    }
+    return false;
+  };
+  all();
+  refresh(false);
+})().catch(() => {
+  document.getElementById("hero").textContent = "No se han podido cargar los precios. Vuelve a abrir la página.";
+});
+</script>
+<script src="movil.js"></script></body></html>
