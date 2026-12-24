@@ -1,6 +1,6 @@
 name: Precios
 on:
-  schedule: [{cron: '9 * * * *'}]
+  schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
   push: {branches: [main], paths: ['web/**', 'robot/**', '.github/workflows/precios.yml']}
 permissions: {contents: write, pages: write, id-token: write}
