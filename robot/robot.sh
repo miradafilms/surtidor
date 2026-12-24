@@ -2,7 +2,18 @@
 # Descarga los precios oficiales, los reduce y guarda una copia al día
 set -euo pipefail
 cd "$(dirname "$0")/.."; T=$(mktemp -d)
-curl -fsSL --retry 15 --retry-delay 20 --retry-all-errors --connect-timeout 20 --max-time 60 -o "$T/p.xls" https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls
+URL=${URL:-https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls}
+OUT=${GITHUB_OUTPUT:-/dev/null}
+# Si el Ministerio no responde se quedan los precios publicados; solo da error (y correo) si ya tienen más de 6 horas
+if ! curl -fsSL --retry ${N:-15} --retry-delay 20 --retry-all-errors --connect-timeout 20 --max-time 60 -o "$T/p.xls" "$URL"; then
+  curl -fsSL --compressed --retry 3 --max-time 60 -o "$T/v.json" "${VIVO:-https://gasolineras.citusmedia.com/precios.json}"
+  python3 - "$T/v.json" <<'P'
+import json,sys,datetime as d,zoneinfo
+z=zoneinfo.ZoneInfo('Europe/Madrid');t=d.datetime.strptime(json.load(open(sys.argv[1]))['t'],'%d/%m/%Y %H:%M').replace(tzinfo=z)
+h=(d.datetime.now(z)-t).total_seconds()/3600;print(f'Ministerio sin respuesta; precios publicados de hace {h:.1f} h');sys.exit(h>6)
+P
+  echo "ok=no" >> "$OUT"; exit 0
+fi
 mkdir -p "$T/c" historico; javac -nowarn -d "$T/c" robot/Prices.java
 java -cp "$T/c" com.citusmedia.surtidor.Prices "$T/p.xls" web/precios.json
 # una foto diaria: la primera a partir de las 12 h, y si no la hay, la última
@@ -17,3 +28,4 @@ P
   [ "$H" -lt 12 ] || { rm -f historico/.20*; touch "historico/.$D"; }
 fi
 ls -la web/precios.json "$F"
+echo "ok=si" >> "$OUT"

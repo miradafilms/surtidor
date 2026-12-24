@@ -12,10 +12,13 @@ jobs:
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
-      - run: bash robot/robot.sh
-      - uses: actions/upload-pages-artifact@v3
+      - id: r
+        run: bash robot/robot.sh
+      - if: steps.r.outputs.ok == 'si'
+        uses: actions/upload-pages-artifact@v3
         with: {path: web}
       - id: p
+        if: steps.r.outputs.ok == 'si'
         continue-on-error: true
         uses: actions/deploy-pages@v4
       - if: steps.p.outcome == 'failure'
@@ -24,6 +27,7 @@ jobs:
         if: steps.p.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Guardar el histórico del día
+        if: steps.r.outputs.ok == 'si'
         run: |
           git config user.name "robot"; git config user.email "robot@users.noreply.github.com"
           git add historico && git diff --cached --quiet || { git commit -qm "Precios $(TZ=Europe/Madrid date +%F)"; git pull -q --rebase; git push -q; }
