@@ -50,7 +50,7 @@ final class Prices {
     return r;
   }
 
-  private static final String[] COL = {"Rótulo", "Dirección", "Municipio", "Latitud", "Longitud", "Precio gasolina 95 E5", "Precio gasolina 98 E5", "Precio gasóleo A", "Precio gases licuados del petróleo", "Horario", "Tipo venta"};
+  private static final String[] COL = {"Rótulo", "Dirección", "Municipio", "Latitud", "Longitud", "Precio gasolina 95 E5", "Precio gasolina 98 E5", "Precio gasóleo A", "Precio gases licuados del petróleo", "Horario", "Tipo venta", "Margen"};
   private String read(byte[] f) throws IOException {
     b = book(f); String[] st = new String[0]; String[] v = new String[64]; int[] ix = null; int row = -1, count = 0; String when = ""; StringBuilder out = new StringBuilder(1500000); Map<String, String> memo = new HashMap<>();
     for (int o = 0; o + 4 <= b.length; ) {
@@ -63,7 +63,7 @@ final class Prices {
         if (row >= 0) {
           if (ix == null) {
             if ("Fecha:".equals(v[0])) for (int i = 1; i < 6 && when.isEmpty(); i++) if (v[i] != null) when = v[i];
-            if ("Provincia".equals(v[0])) { ix = new int[COL.length]; for (int i = 0; i < COL.length; i++) { ix[i] = -1; for (int j = 0; j < v.length; j++) if (v[j] != null && v[j].trim().equals(COL[i])) { ix[i] = j; break; } if (ix[i] < 0) throw new IOException("falta " + COL[i]); } }
+            if ("Provincia".equals(v[0])) { ix = new int[COL.length]; for (int i = 0; i < COL.length; i++) { ix[i] = -1; for (int j = 0; j < v.length; j++) if (v[j] != null && v[j].trim().equals(COL[i])) { ix[i] = j; break; } if (ix[i] < 0 && i != 11) throw new IOException("falta " + COL[i]); } }
             else if (row > 20) throw new IOException("sin cabecera");
           } else if (add(out, v, ix, memo, count > 0)) count++;
         }
@@ -87,7 +87,7 @@ final class Prices {
     if (comma) o.append(',');
     o.append('[').append(q(title(v[ix[0]], m))).append(',').append(q(title(v[ix[1]], null))).append(',').append(q(title(mu, m))).append(',').append(num(la)).append(',').append(num(lo));
     for (String s : pr) o.append(',').append(s);
-    o.append(',').append(q(v[ix[9]] == null ? "" : v[ix[9]])).append(']'); return true;
+    o.append(',').append(q(v[ix[9]] == null ? "" : v[ix[9]])); String mg = ix[11] < 0 ? null : v[ix[11]]; if ("D".equals(mg) || "I".equals(mg)) o.append(",\"").append(mg).append('"'); o.append(']'); return true;
   }
   private static String num(double x) { String s = String.format(Locale.US, "%.6f", x); int e = s.length(); while (s.charAt(e - 1) == '0') e--; if (s.charAt(e - 1) == '.') e--; return s.substring(0, e); }
   private static String q(String s) { StringBuilder o = new StringBuilder("\""); for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); if (c == '"' || c == '\\') o.append('\\').append(c); else if (c < 32) o.append(' '); else o.append(c); } return o.append('"').toString(); }
