@@ -2,7 +2,7 @@
 # Descarga los precios oficiales, los reduce y guarda una copia al día
 set -euo pipefail
 cd "$(dirname "$0")/.."; T=$(mktemp -d)
-curl -fsSL --retry 4 --retry-delay 20 --retry-all-errors --max-time 120 -o "$T/p.xls" https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls
+curl -fsSL --retry 15 --retry-delay 20 --retry-all-errors --connect-timeout 20 --max-time 60 -o "$T/p.xls" https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls
 mkdir -p "$T/c" historico; javac -nowarn -d "$T/c" robot/Prices.java
 java -cp "$T/c" com.citusmedia.surtidor.Prices "$T/p.xls" web/precios.json
 # una foto diaria: la primera a partir de las 12 h, y si no la hay, la última
