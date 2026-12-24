@@ -9,13 +9,19 @@ jobs:
   precios:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
+    environment: {name: github-pages, url: '${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
       - run: bash robot/robot.sh
       - uses: actions/upload-pages-artifact@v3
         with: {path: web}
       - id: p
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.p.outcome == 'failure'
+        run: sleep 45
+      - id: p2
+        if: steps.p.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Guardar el histórico del día
         run: |
