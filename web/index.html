@@ -144,9 +144,10 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     return `<span class="pr">${q.slice(0, -1)}<sup>${q.slice(-1)}</sup></span>`;
   };
   const rad = Math.PI / 180, dist = (a, b, c, d) => 12742 * Math.asin(Math.sqrt(Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2));
-  let S = [];
+  let S = [], Z = "P", TZ = "Europe/Madrid";
+  const zona = (a, o) => a < 30 ? o < -17.85 && a < 28.3 ? "HI" : o < -17.6 ? "LP" : o < -17 ? "GO" : o < -16 ? "TF" : o < -15 ? "GC" : a > 29.22 ? "GR" : a > 28.8 ? "LZ" : "FV" : a < 35.96 && o > -6 ? o < -4 ? "CE" : "ML" : o > 1.1 && a < 40.2 ? o > 3.6 ? "ME" : o > 2 ? "MA" : a < 38.8 ? "FO" : "IB" : "P";
   const mk = () => {
-    S = DATA.rows.map((a) => ({ i: a[3] + "," + a[4], n: a[0], d: a[1], m: a[2], la: a[3], lo: a[4], p: a.slice(5, 9), h: a[9] }));
+    S = DATA.rows.map((a) => ({ i: a[3] + "," + a[4], n: a[0], d: a[1], m: a[2], la: a[3], lo: a[4], z: zona(a[3], a[4]), p: a.slice(5, 9), h: a[9] }));
     pos = null;
     clean();
   };
@@ -163,7 +164,7 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     return x.s;
   };
   const clock = () => {
-    const pp = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(/* @__PURE__ */ new Date()).map((q) => [q.type, q.value]));
+    const pp = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(/* @__PURE__ */ new Date()).map((q) => [q.type, q.value]));
     DW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(pp.weekday), NOW = +pp.hour * 60 + +pp.minute;
   };
   clock();
@@ -272,13 +273,20 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     }
     if (pos !== c[1] + "," + c[2]) {
       pos = c[1] + "," + c[2];
+      Z = zona(c[1], c[2]);
+      const z = c[1] < 30 ? "Atlantic/Canary" : "Europe/Madrid";
+      if (z !== TZ) {
+        TZ = z;
+        clock();
+        clean();
+      }
       for (const x of S) {
         x.km = dist(c[1], c[2], x.la, x.lo);
         x.a = Math.atan2((x.lo - c[2]) * Math.cos(c[1] * rad), x.la - c[1]) / rad;
       }
     }
     const has = S.filter(L);
-    near = has.filter((x) => x.km <= st.k * 0.6 && (H == null || x.km < 1 || turn(x.a, H) < 100) && (!+st.op || !stat(x) || x.s.o));
+    near = has.filter((x) => x.z === Z && x.km <= st.k * 0.6 && (H == null || x.km < 1 || turn(x.a, H) < 100) && (!+st.op || !stat(x) || x.s.o));
     best = near.length ? near.reduce((m, x) => cost(x) < cost(m) ? x : m) : null;
     cur = has.find((x) => x.i === st.sel) || best;
     if (cur) {
