@@ -151,10 +151,11 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
   let S = [], Z = "P", TZ = "Europe/Madrid";
   const zona = (a, o) => a < 30 ? o < -17.85 && a < 28.3 ? "HI" : o < -17.6 ? "LP" : o < -17 ? "GO" : o < -16 ? "TF" : o < -15 ? "GC" : a > 29.22 ? "GR" : a > 28.8 ? "LZ" : "FV" : a < 35.96 && o > -6 ? o < -4 ? "CE" : "ML" : o > 1.1 && a < 40.2 ? o > 3.6 ? "ME" : o > 2 ? "MA" : a < 38.8 ? "FO" : "IB" : "P";
   const mk = () => {
-    S = DATA.rows.map((a) => ({ i: a[3] + "," + a[4], n: a[0], d: a[1], m: a[2], la: a[3], lo: a[4], z: zona(a[3], a[4]), p: a.slice(5, 9), h: a[9], g: a[10] }));
+    S = DATA.rows.map((a) => ({ i: a[3] + "," + a[4], n: a[0], d: a[1], m: a[2], la: a[3], lo: a[4], z: zona(a[3], a[4]), p: a.slice(5, 9), h: a[9], g: a[10], q: a[11], e: a[12] }));
     pos = null;
     clean();
   };
+  const ficha = (x) => { const F = t("F"), p = x.p; return [[F[0], p[0]], [F[1] + (x.e ? " E10" : ""), p[1]], [F[2], p[2]], [F[2] + "+", x.q], [F[3], p[3]]]; };
   const lado = (x) => {
     if (x.w === void 0) x.w = !!x.g && S.some((y) => y.g && y.g !== x.g && y.d === x.d && y.m === x.m && dist(x.la, x.lo, y.la, y.lo) < 1);
     return x.w ? ", " + t(x.g) : "";
@@ -300,7 +301,7 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     if (cur) {
       const cl = best && near.reduce((m, x) => x.km < m.km - 0.05 ? x : m, best), d = best ? cost(cur) - cost(best) : 0;
       const line = cur === best ? cl === best ? t("isn") : t("ncost", num(Math.max(0, cost(cl) - cost(best)), 2)) : best ? t("mb", num(Math.max(0, d), 2)) : "";
-      $("hero").innerHTML = `<p class="tag">${cur === best ? t("best") : H != null ? t("ahead") : "&nbsp;"}</p><h1>${cur.n}</h1><p class="ad">${cur.d}, ${cur.m}${lado(cur)}</p><div class="pl">${pr(L(cur))}<div class="dir">${H == null ? "<i>N</i>" : ""}<svg viewBox="0 0 40 40" aria-hidden="true"><path style="transform:rotate(${cur.a - (H || 0)}deg);transform-origin:center" d="M20 2 35 36 20 28 5 36Z" fill="#fff"/></svg>${num(cur.km, 1)} km</div></div><p class="t"><b>${stx(cur)}</b><br>${num(cost(cur), 2)} € ${t("inc", st.l)}<br>${line}</p><ul class="fu">${cur.p.map((v, i) => `<li class="${v ? "" : "no"}">${t("F")[i]}<b>${v ? num(v, 3) : t("nt")}</b></li>`).join("")}</ul><a class="go" target="_blank" rel="noopener" href="${APP[st.a][1](cur)}">${t("go", an())}</a>`;
+      $("hero").innerHTML = `<p class="tag">${cur === best ? t("best") : H != null ? t("ahead") : "&nbsp;"}</p><h1>${cur.n}</h1><p class="ad">${cur.d}, ${cur.m}${lado(cur)}</p><div class="pl">${pr(L(cur))}<div class="dir">${H == null ? "<i>N</i>" : ""}<svg viewBox="0 0 40 40" aria-hidden="true"><path style="transform:rotate(${cur.a - (H || 0)}deg);transform-origin:center" d="M20 2 35 36 20 28 5 36Z" fill="#fff"/></svg>${num(cur.km, 1)} km</div></div><p class="t"><b>${stx(cur)}</b><br>${num(cost(cur), 2)} € ${t("inc", st.l)}<br>${line}</p><ul class="fu">${ficha(cur).map(([n, v]) => `<li class="${v ? "" : "no"}">${n}<b>${v ? num(v, 3) : t("nt")}</b></li>`).join("")}</ul><a class="go" target="_blank" rel="noopener" href="${APP[st.a][1](cur)}">${t("go", an())}</a>`;
     } else $("hero").innerHTML = `<h1>${t("none")}</h1>`;
     let l = st.o === "fav" ? has.filter((x) => st.fav.includes(x.i)) : [...near];
     l.sort(st.o === "km" ? (p, q) => p.km - q.km : st.o === "price" ? (p, q) => L(p) - L(q) || p.km - q.km : (p, q) => cost(p) - cost(q));
