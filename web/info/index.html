@@ -22,7 +22,6 @@ h2{font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.025em}
 h3{font-weight:800;font-size:19px;line-height:1.25}
 .btn{display:inline-block;background:var(--mark);color:#101114;font-weight:800;font-size:18px;text-decoration:none;padding:15px 26px 16px;border-radius:14px}
 .btn:active{transform:scale(.98)}
-
 .bts{display:flex;flex-wrap:wrap;margin:0 -10px -10px 0}.bts .btn{margin:0 10px 10px 0}.hue{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .hero small{padding-top:6px}
 .hero{background:var(--road);color:#fff;overflow:hidden}
@@ -36,16 +35,11 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .totem li:first-child{background:#fff;color:#0f47e6;border-radius:14px}
 .totem b{font-weight:900;font-size:46px;line-height:1;letter-spacing:-.03em}.totem sup{font-size:.5em;vertical-align:baseline;position:relative;top:-.62em;margin-left:.06em;letter-spacing:0}
 .totem p{background:var(--deep);padding:2px 26px 22px;font-size:14px;line-height:1.4;color:#ffffffd9}
-
 .sec{padding:72px 0}
-.gana{padding-top:20px}
-.gana .fig{font-weight:900;font-size:60px;line-height:1;letter-spacing:-.035em;margin:20px 0 14px;white-space:nowrap}
-.gana p{max-width:34em}.mut{color:var(--mut);font-size:16px}.gana .mut{margin-top:14px}
-
+.mut{color:var(--mut);font-size:16px}
 .app .tel{width:270px;margin:0 auto 44px;border:9px solid #101114;border-radius:38px;overflow:hidden;height:536px;background:var(--road);box-shadow:0 24px 50px -24px #0a1a5088}.tel iframe{display:block;border:0;width:360px;height:740px;transform:scale(.7);transform-origin:0 0;pointer-events:none}
 .pie{text-align:center;max-width:300px;margin:-22px auto 48px}.pie p{font-weight:800;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}.pie button{font:inherit;font-size:15px;color:var(--mut);background:none;border:0;padding:10px 16px;text-decoration:underline;cursor:pointer}
 .app dt{font-weight:800;font-size:19px;margin-top:22px}.app dd{color:var(--mut)}
-
 .via{background:var(--deep);color:#fff;padding:68px 0 60px}.via p{max-width:36em;margin-top:14px;color:#ffffffe6}
 .ruta{margin-top:34px}
 .ruta li{position:relative;display:flex;align-items:baseline;padding:0 0 26px 34px}
@@ -54,7 +48,6 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .ruta b{font-weight:900;font-size:27px;letter-spacing:-.02em;width:92px;flex:none;line-height:1.2}.ruta span{line-height:1.3}.ruta i{display:block;font-style:normal;font-size:15px;color:#ffffffcc}
 .ruta .m::before{background:var(--mark)}.ruta .m b{color:var(--mark)}
 .via .mut{color:#ffffffcc;margin-top:4px}
-
 .pon{padding-top:52px!important;padding-bottom:10px!important}.pon section{border-top:2px solid var(--ink);padding:20px 0 34px;margin-top:30px}.pon section+section{margin-top:0}
 .ub{max-width:34em;margin-top:16px}.ub b{font-weight:800}
 .pon h3{font-size:24px;font-weight:900;letter-spacing:-.015em;margin-bottom:8px}.pon dl{margin:16px 0 24px}.pon dt{font-weight:800;margin-top:12px}.pon dd{color:var(--mut)}
@@ -69,7 +62,6 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 .hero h1{margin-top:0}.hero .tx{padding:96px 0 84px}.hero .sub{font-size:22px;margin:24px 0 32px}
 .totem{margin:56px 0 0;max-width:none}.totem b{font-size:56px}.totem li{padding:13px 20px 12px;font-size:21px}
 .sec{padding:112px 0}
-.gana .fig{font-size:112px;margin:26px 0 20px}
 .app .w{display:grid;grid-template-columns:320px minmax(0,1fr);grid-column-gap:88px;align-items:center}.app .tel{width:310px;height:618px;margin:0}.pie{margin:26px 0 0;max-width:310px}.tel iframe{transform:scale(.8112)}
 .via{padding:104px 0 96px}.ruta{display:flex;margin-top:56px}
 .ruta li{flex:1 1 0;display:block;padding:40px 20px 0 0}.ruta li::before{top:0}
@@ -120,13 +112,6 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  </dl></div>
 </div></section>
 
-<section class="sec gana"><div class="w">
- <h2>Lo que cambia de una gasolinera a otra</h2>
- <p class="fig" id="dif">&nbsp;</p>
- <p id="dift">Es la diferencia al llenar 50 litros de 95 entre las gasolineras caras y las baratas de España.</p>
- <p class="mut" id="difn"></p>
-</div></section>
-
 <section class="via"><div class="w">
  <h2>De viaje, la más barata de cada tramo</h2>
  <p>En marcha, Surtidor mira hacia dónde vas y descarta lo que dejas atrás. Así decides si paras ya o aguantas un poco más.</p>
@@ -163,14 +148,11 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
   function col(i){return R.map(function(x){return x[i]}).filter(function(v){return v}).sort(function(a,b){return a-b})}
   $('tot').innerHTML=[['95',5],['98',6],['Diésel',7],['GLP',8]].map(function(c){var v=col(c[1]);return'<li>'+c[0]+'<b>'+pr(v.reduce(function(a,b){return a+b},0)/v.length)+'</b></li>'}).join('');
   $('tp').textContent='Precio medio en España, en euros por litro. Actualizado el '+f+' a las '+h+'.';
-  var g=col(5),lo=g[Math.floor(g.length*.1)],hi=g[Math.floor(g.length*.9)];
-  $('dif').textContent=num((hi-lo)*50,2)+' €';
-  $('difn').textContent='Hoy, una de cada diez gasolineras vende la 95 a '+num(lo,3)+' € o menos, y otra de cada diez, a '+num(hi,3)+' € o más.';
   var la=42.8125,lo0=-1.6458,k=Math.cos(la*Math.PI/180),B=[];
   R.forEach(function(x){if(!x[5])return;var km=Math.sqrt(Math.pow((x[3]-la)*111.2,2)+Math.pow((x[4]-lo0)*111.2*k,2)),i=Math.floor(km/18);if(i>4)return;if(!B[i]||x[5]<B[i].p||x[5]===B[i].p&&km<B[i].km)B[i]={p:x[5],km:km,n:x[0],m:x[2]}});
   B=B.filter(Boolean);var m=B.reduce(function(a,b){return b.p<a.p?b:a});
   $('ruta').innerHTML=B.map(function(x){return'<li class="'+(x===m?'m':'')+'"><b>'+num(x.p,3)+'</b><span>'+esc(x.n)+'<i>'+esc(x.m)+', a '+num(x.km,x.km<10?1:0)+'\u00a0km</i></span></li>'}).join('');
   $('rp').textContent='Ejemplo real: gasolina 95 alrededor de Pamplona, hoy a las '+h+'.';
- }).catch(function(){$('tot').parentNode.style.display='none';document.querySelector('.gana').style.display='none';$('ruta').style.display='none'});
+ }).catch(function(){$('tot').parentNode.style.display='none';$('ruta').style.display='none'});
 })();
 </script></body></html>
