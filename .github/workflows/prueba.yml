@@ -1,9 +1,0 @@
-name: Prueba
-on: {push: {paths: ['.github/workflows/prueba.yml']}}
-jobs:
-  reintento:
-    runs-on: ubuntu-latest
-    permissions: {actions: write}
-    steps:
-      - run: gh workflow run precios.yml -R "$GITHUB_REPOSITORY" --ref main -f intento=$((I + 1))
-        env: {GH_TOKEN: '${{ github.token }}', I: '4'}
