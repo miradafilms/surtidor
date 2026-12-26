@@ -56,8 +56,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
  <div class="top"><div id="fuel" role="group" aria-label="Carburante"></div><button class="ic" id="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" stroke-linejoin="round"/></svg></button><button class="ic" id="cfg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m6 0h1M4 17h1m6 0h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
  <p id="live"></p>
  <div id="hero" aria-live="polite">Cargando precios</div>
- <p id="ch"></p><div id="way" role="group" aria-labelledby="ch"></div>
- <div class="km"><label for="k" id="tl"></label><input type="range" id="k" min="10" max="150" step="10"><output id="kml" for="k"></output></div>
+ <div class="via"><p id="ch"></p><div id="way" role="group" aria-labelledby="ch"></div>
+ <div class="km"><label for="k" id="tl"></label><input type="range" id="k" min="10" max="150" step="10"><output id="kml" for="k"></output></div></div>
 </section>
 <style>
 .sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;padding:22px 20px 40px;position:relative}
@@ -115,6 +115,37 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
 .fu{display:flex;list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid #ffffff40;font-size:13px;line-height:1.3;color:#ffffffd9}
 .fu li{flex:1 1 0;min-width:0}.fu b{display:block;font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
 .fu .no b{font-size:13px;line-height:21px;font-weight:500;color:#ffffffd9}
+/* tótem y carretera */
+:root{--deep:#0a34b8}@media(prefers-color-scheme:dark){:root{--deep:#0b2888}}
+#hero .tag{font-size:14px;font-weight:800}#hero h1{font-size:24px;font-weight:900;line-height:1.12;margin-top:0}#hero .ad{font-size:14px;margin-top:3px}#hero .op{font-size:14px;font-weight:800}
+.pl{margin:16px 0 12px}.pl .pr{font-size:21vw}.dir svg{background:var(--deep);width:46px;height:46px;padding:12px}
+@media(min-width:534px){.pl .pr{font-size:122px}}
+#hero .t{font-size:14px}#hero .t b{display:block;font-weight:800;font-size:15px}
+.fu{margin:12px 0 0;padding:4px;border:0;background:var(--deep);border-radius:14px;font-size:12px;font-weight:700;color:#fff;text-align:center}
+.fu li{padding:6px 2px 5px;border-radius:10px;white-space:nowrap}.fu b,.fu .no b{font-size:15px;line-height:20px;letter-spacing:-.01em}
+.fu .no{color:#ffffffbf;font-weight:500}.fu .no b{font-size:12px;font-weight:500;color:#ffffffbf;letter-spacing:0}
+.fu .si{background:#fff;color:#0f47e6}.fu .si b{color:#0f47e6}
+.go{min-height:50px;border-radius:14px;margin-top:10px;font-size:17px}
+.road{padding-bottom:0}
+.via{background:var(--deep);margin:16px -18px 0;padding:12px 18px 32px}#ch{margin:0}
+#way::before{display:none}#way i{box-shadow:none}
+#way button+button::before{content:'';position:absolute;top:41px;left:calc(-50% + 16px);right:calc(50% + 16px);height:3px;background:linear-gradient(90deg,#fff 58%,transparent 58%) 0 0/17px 3px round;opacity:.85}
+#way[hidden]+.km{margin-top:0}
+.sheet{margin-top:-20px}
+.r{text-align:right}.row .r small{font-size:13px;line-height:17px;margin-top:3px;min-height:17px}.row small.a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on .r small{display:none}.on .r{line-height:1}
+@media(max-width:339px){.fu li{padding-left:0;padding-right:0}.fu .no b{font-size:11px}}
+@media(min-width:900px){
+.road{display:flex;flex-direction:column;padding:20px 32px 0}
+.via{flex:none;margin:auto -32px 0;padding:22px 32px 26px}#hero{margin-bottom:24px;flex:none}
+.pl{margin:18px 0 20px}.pl .pr{font-size:116px}.sheet{margin-top:0}.sheet>*{max-width:none}
+#list{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
+@media(min-width:900px) and (min-height:840px){
+#hero{padding-top:28px}#hero .tag{font-size:17px}#hero h1{font-size:36px}#hero .ad,#hero .op{font-size:17px}.pl{margin:36px 0 30px}.pl .pr{font-size:126px}
+.dir{font-size:19px}.dir svg{width:56px;height:56px;padding:14px}#hero .t{font-size:17px}#hero .t b{font-size:18px}
+.fu{margin-top:26px;font-size:14px}.fu li{padding:9px 2px 8px}.fu b{font-size:18px;line-height:24px}.fu .no b{font-size:14px;line-height:24px}.go{min-height:58px;font-size:19px;margin-top:14px}
+}
 </style>
 <dialog id="dlg" aria-labelledby="ds"><h2 id="ds"></h2>
  <div class="f"><label for="from" id="lf"></label><select id="from"></select></div>
@@ -156,6 +187,7 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     clean();
   };
   const ficha = (x) => { const F = t("F"), p = x.p; return [[F[0], p[0]], [F[1] + (x.e ? " E10" : ""), p[1]], [F[2], p[2]], [F[2] + "+", x.q], [F[3], p[3]]]; };
+  const cab = () => innerWidth < 900 ? 8 : Math.max(12, Math.max(1, Math.floor((innerWidth - 512) / 408)) * Math.floor((innerHeight - 150) / 71));
   const lado = (x) => {
     if (x.w === void 0) x.w = !!x.g && S.some((y) => y.g && y.g !== x.g && y.d === x.d && y.m === x.m && dist(x.la, x.lo, y.la, y.lo) < 1);
     return x.w ? ", " + t(x.g) : "";
@@ -301,16 +333,16 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     if (cur) {
       const cl = best && near.reduce((m, x) => x.km < m.km - 0.05 ? x : m, best), d = best ? cost(cur) - cost(best) : 0;
       const line = cur === best ? cl === best ? t("isn") : t("ncost", num(Math.max(0, cost(cl) - cost(best)), 2)) : best ? t("mb", num(Math.max(0, d), 2)) : "";
-      $("hero").innerHTML = `<p class="tag">${cur === best ? t("best") : H != null ? t("ahead") : "&nbsp;"}</p><h1>${cur.n}</h1><p class="ad">${cur.d}, ${cur.m}${lado(cur)}</p><div class="pl">${pr(L(cur))}<div class="dir">${H == null ? "<i>N</i>" : ""}<svg viewBox="0 0 40 40" aria-hidden="true"><path style="transform:rotate(${cur.a - (H || 0)}deg);transform-origin:center" d="M20 2 35 36 20 28 5 36Z" fill="#fff"/></svg>${num(cur.km, 1)} km</div></div><p class="t"><b>${stx(cur)}</b><br>${num(cost(cur), 2)} € ${t("inc", st.l)}<br>${line}</p><ul class="fu">${ficha(cur).map(([n, v]) => `<li class="${v ? "" : "no"}">${n}<b>${v ? num(v, 3) : t("nt")}</b></li>`).join("")}</ul><a class="go" target="_blank" rel="noopener" href="${APP[st.a][1](cur)}">${t("go", an())}</a>`;
+      $("hero").innerHTML = `<p class="tag">${cur === best ? t("best") : H != null ? t("ahead") : "&nbsp;"}</p><h1>${cur.n}</h1><p class="ad">${cur.d}, ${cur.m}${lado(cur)}</p><p class="op">${stx(cur)}</p><div class="pl">${pr(L(cur))}<div class="dir">${H == null ? "<i>N</i>" : ""}<svg viewBox="0 0 40 40" aria-hidden="true"><path style="transform:rotate(${cur.a - (H || 0)}deg);transform-origin:center" d="M20 2 35 36 20 28 5 36Z" fill="#fff"/></svg>${num(cur.km, 1)} km</div></div><p class="t">${num(cost(cur), 2)} € ${t("inc", st.l)}<b>${line}</b></p><ul class="fu">${ficha(cur).map(([n, v], i) => `<li class="${v ? "" : "no"}${i === [0, 1, 2, 4][FU.indexOf(st.f)] ? " si" : ""}">${n}<b>${v ? num(v, 3) : t("nt")}</b></li>`).join("")}</ul><a class="go" target="_blank" rel="noopener" href="${APP[st.a][1](cur)}">${t("go", an())}</a>`;
     } else $("hero").innerHTML = `<h1>${t("none")}</h1>`;
     let l = st.o === "fav" ? has.filter((x) => st.fav.includes(x.i)) : [...near];
     l.sort(st.o === "km" ? (p, q) => p.km - q.km : st.o === "price" ? (p, q) => L(p) - L(q) || p.km - q.km : (p, q) => cost(p) - cost(q));
     $("empty").hidden = l.length || st.o !== "fav";
     $("empty").textContent = t("empty");
-    $("more").hidden = open || l.length <= (innerWidth < 900 ? 8 : 24);
+    $("more").hidden = open || l.length <= (cab());
     $("more").textContent = t("more", l.length);
-    if (!open) l = l.slice(0, innerWidth < 900 ? 8 : 24);
-    $("list").innerHTML = l.map((x) => `<li class="${x === cur ? "on" : ""}"><button class="row" data-s="${x.i}" aria-pressed="${x === cur}"><span><span><b>${x.n}</b><small>${x.d}, ${x.m}${lado(x)}</small><small class="${stat(x) && !x.s.o ? "x" : ""}">${num(x.km, 1)} km, ${stx(x)[0].toLowerCase() + stx(x).slice(1)}</small></span>${pr(L(x))}</span></button><button class="fav" data-f="${x.i}" aria-pressed="${st.fav.includes(x.i)}" aria-label="${t("fo")} ${x.n}, ${x.d}"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8Z"/></svg></button></li>`).join("");
+    if (!open) l = l.slice(0, cab());
+    $("list").innerHTML = l.map((x) => `<li class="${x === cur ? "on" : ""}"><button class="row" data-s="${x.i}" aria-pressed="${x === cur}"><span><span><b>${x.n}</b><small class="a">${x.d}, ${x.m}</small><small class="${stat(x) && !x.s.o ? "x" : ""}">${num(x.km, 1)} km${lado(x)}, ${stx(x)[0].toLowerCase() + stx(x).slice(1)}</small></span><span class="r">${pr(L(x))}<small>${best && cost(x) - cost(best) > 0.004 ? "+" + num(cost(x) - cost(best), 2) + " €" : ""}</small></span></span></button><button class="fav" data-f="${x.i}" aria-pressed="${st.fav.includes(x.i)}" aria-label="${t("fo")} ${x.n}, ${x.d}"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8Z"/></svg></button></li>`).join("");
     way();
     try {
       localStorage.setItem("surtidor", JSON.stringify(st));
