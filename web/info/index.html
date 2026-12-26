@@ -28,16 +28,15 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .marca{display:flex;align-items:center;font-weight:800;font-size:18px;padding-top:18px}.marca img{width:32px;height:32px;border-radius:8px;margin-right:10px}
 .hero h1{margin-top:44px}.hero .sub{font-size:19px;margin:18px 0 26px;max-width:30em}
 .hero small{display:block;font-size:15px;margin-top:14px;color:#ffffffd9}
-/* el tótem de precios */
-.totem{margin:46px auto 0;max-width:330px}
-.totem ul{background:var(--deep);border-radius:22px 22px 0 0;padding:10px}
-.totem li{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 9px;font-weight:800;font-size:19px}
-.totem li:first-child{background:#fff;color:#0f47e6;border-radius:14px}
-.totem b{font-weight:900;font-size:46px;line-height:1;letter-spacing:-.03em}.totem sup{font-size:.5em;vertical-align:baseline;position:relative;top:-.62em;margin-left:.06em;letter-spacing:0}
-.totem p{background:var(--deep);padding:2px 26px 22px;font-size:14px;line-height:1.4;color:#ffffffd9}
+
+
+
+
+
+
 .sec{padding:72px 0}
 .mut{color:var(--mut);font-size:16px}
-.app .tel{width:270px;margin:0 auto 44px;border:9px solid #101114;border-radius:38px;overflow:hidden;height:536px;background:var(--road);box-shadow:0 24px 50px -24px #0a1a5088}.tel iframe{display:block;border:0;width:360px;height:740px;transform:scale(.7);transform-origin:0 0;pointer-events:none}
+.tel iframe{display:block;border:0;width:360px;height:740px;transform:scale(.7);transform-origin:0 0;pointer-events:none}
 .pie{text-align:center;max-width:300px;margin:-22px auto 48px}.pie p{font-weight:800;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}.pie button{font:inherit;font-size:15px;color:var(--mut);background:none;border:0;padding:10px 16px;text-decoration:underline;cursor:pointer}
 .app dt{font-weight:800;font-size:19px;margin-top:22px}.app dd{color:var(--mut)}
 .via{background:var(--deep);color:#fff;padding:68px 0 60px}.via p{max-width:36em;margin-top:14px;color:#ffffffe6}
@@ -60,9 +59,9 @@ footer{padding:28px 0 40px;font-size:15px;color:var(--mut)}footer p+p{margin-top
 h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-column-gap:72px;align-items:end}
 .hero h1{margin-top:0}.hero .tx{padding:96px 0 84px}.hero .sub{font-size:22px;margin:24px 0 32px}
-.totem{margin:56px 0 0;max-width:none}.totem b{font-size:56px}.totem li{padding:13px 20px 12px;font-size:21px}
+
 .sec{padding:112px 0}
-.app .w{display:grid;grid-template-columns:320px minmax(0,1fr);grid-column-gap:88px;align-items:center}.app .tel{width:310px;height:618px;margin:0}.pie{margin:26px 0 0;max-width:310px}.tel iframe{transform:scale(.8112)}
+.app .w{display:grid;grid-template-columns:320px minmax(0,1fr);grid-column-gap:88px;align-items:center}.pie{margin:26px 0 0;max-width:310px}.tel iframe{transform:scale(.8112)}
 .via{padding:104px 0 96px}.ruta{display:flex;margin-top:56px}
 .ruta li{flex:1 1 0;display:block;padding:40px 20px 0 0}.ruta li::before{top:0}
 .ruta li::after{left:30px;right:14px;top:6px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,#fff 58%,transparent 58%) 0 0/17px 3px round}
@@ -71,6 +70,15 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 .pon .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:72px}.pon section,.pon section+section{margin-top:44px;display:flex;flex-direction:column;align-items:flex-start}.pon .btn{margin-top:auto}.pon h3{font-size:28px}
 .dud dl{margin-top:36px}.dud dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-column-gap:40px;border-top:1px solid var(--line)}.dud dt{border:0}.dud dd{padding-top:18px}
 .fin{padding:96px 0}}
+/* el móvil, en la cabecera */
+.demo{margin:34px 0 0}.demo .tel{width:240px;height:474px;margin:0 auto;border:9px solid #101114;overflow:hidden;background:var(--road);border-radius:34px;box-shadow:0 26px 50px -18px #041a66}.demo .tel iframe{transform:scale(.6167)}
+.demo .pie{margin:16px auto 22px;max-width:290px}.demo .pie button{color:#ffffffd9}
+.app dl{margin-top:26px}.app dl>div{border-top:1px solid var(--line);padding:16px 0 18px}.app dt{margin-top:0}
+@media(min-width:860px){
+.hero .g{grid-template-columns:minmax(0,1fr) 300px;align-items:center}.hero .tx{padding:40px 0 72px}.hero h1{max-width:8.4em}
+.demo{margin:6px 0 0}.demo .tel{width:286px;height:569px;margin:0 auto;border-radius:40px}.demo .tel iframe{transform:scale(.7445)}.demo .pie{margin:18px auto 24px}
+.app .w{display:block}.app dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:72px;margin-top:44px}
+.app.sec{padding:96px 0 84px}}
 </style></head><body>
 <header class="hero"><div class="w">
  <div class="marca"><img src="../icono.png" alt="" width="32" height="32">Surtidor</div>
@@ -81,7 +89,8 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
    <div class="bts"><a class="btn" href="../">Abrir Surtidor</a><a class="btn hue" href="#instalar">Cómo instalarla</a></div>
    <small>Gratis, sin registro y sin publicidad.</small>
   </div>
-  <div class="totem" aria-label="Precio medio en España"><ul id="tot"><li>95<b>&nbsp;</b></li><li>98<b>&nbsp;</b></li><li>Diésel<b>&nbsp;</b></li><li>GLP<b>&nbsp;</b></li></ul><p id="tp">Precio medio en España, en euros por litro.</p></div>
+ <div class="demo"><div class="tel"><iframe src="../?demo" title="Surtidor en un móvil, con los precios de ahora en Pamplona" width="360" height="740" tabindex="-1" scrolling="no"></iframe></div>
+ <div class="pie"><p id="cap">Precios de ahora mismo en Pamplona</p><button id="pau" type="button" hidden>Pausar</button></div></div>
  </div>
 </div></header>
 <main>
@@ -101,14 +110,12 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 </div></section>
 
 <section class="sec app"><div class="w">
- <div class="demo"><div class="tel"><iframe src="../?demo" title="Surtidor en un móvil, con los precios de ahora en Pamplona" width="360" height="740" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
- <div class="pie"><p id="cap">Precios de ahora mismo en Pamplona</p><button id="pau" type="button" hidden>Pausar</button></div></div>
  <div><h2>La respuesta, de un vistazo</h2>
  <dl>
-  <dt>Cuenta el viaje</dt><dd>Una gasolinera barata a 20 km puede salir más cara que la de tu barrio. Pones el consumo de tu coche y hace la cuenta.</dd>
-  <dt>Solo las que están abiertas</dt><dd>Y a tu alcance, según los kilómetros que te quedan de depósito.</dd>
-  <dt>Los cinco carburantes</dt><dd>95, 98, diésel, diésel premium y GLP. Si vais varios coches, ves antes de salir quién puede repostar y quién no.</dd>
-  <dt>Te lleva</dt><dd>Un botón y se abre la ruta en Google Maps o en Organic Maps, que es de código abierto.</dd>
+  <div><dt>Cuenta el viaje</dt><dd>Una gasolinera barata a 20 km puede salir más cara que la de tu barrio. Pones el consumo de tu coche y hace la cuenta.</dd></div>
+  <div><dt>Solo las que están abiertas</dt><dd>Y a tu alcance, según los kilómetros que te quedan de depósito.</dd></div>
+  <div><dt>Los cinco carburantes</dt><dd>95, 98, diésel, diésel premium y GLP. Si vais varios coches, ves antes de salir quién puede repostar y quién no.</dd></div>
+  <div><dt>Te lleva</dt><dd>Un botón y se abre la ruta en Google Maps o en Organic Maps, que es de código abierto.</dd></div>
  </dl></div>
 </div></section>
 
@@ -143,16 +150,13 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  function pr(v){var q=num(v,3);return q.slice(0,-1)+'<sup>'+q.slice(-1)+'</sup>'}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
  fetch('../precios.json').then(function(r){return r.json()}).then(function(d){
-  var R=d.rows,h=d.t.split(' ')[1],f=d.t.split(' ')[0];
+  var R=d.rows,h=d.t.split(' ')[1];
   $('n').textContent=num(R.length,0);
-  function col(i){return R.map(function(x){return x[i]}).filter(function(v){return v}).sort(function(a,b){return a-b})}
-  $('tot').innerHTML=[['95',5],['98',6],['Diésel',7],['GLP',8]].map(function(c){var v=col(c[1]);return'<li>'+c[0]+'<b>'+pr(v.reduce(function(a,b){return a+b},0)/v.length)+'</b></li>'}).join('');
-  $('tp').textContent='Precio medio en España, en euros por litro. Actualizado el '+f+' a las '+h+'.';
   var la=42.8125,lo0=-1.6458,k=Math.cos(la*Math.PI/180),B=[];
   R.forEach(function(x){if(!x[5])return;var km=Math.sqrt(Math.pow((x[3]-la)*111.2,2)+Math.pow((x[4]-lo0)*111.2*k,2)),i=Math.floor(km/18);if(i>4)return;if(!B[i]||x[5]<B[i].p||x[5]===B[i].p&&km<B[i].km)B[i]={p:x[5],km:km,n:x[0],m:x[2]}});
   B=B.filter(Boolean);var m=B.reduce(function(a,b){return b.p<a.p?b:a});
   $('ruta').innerHTML=B.map(function(x){return'<li class="'+(x===m?'m':'')+'"><b>'+num(x.p,3)+'</b><span>'+esc(x.n)+'<i>'+esc(x.m)+', a '+num(x.km,x.km<10?1:0)+'\u00a0km</i></span></li>'}).join('');
   $('rp').textContent='Ejemplo real: gasolina 95 alrededor de Pamplona, hoy a las '+h+'.';
- }).catch(function(){$('tot').parentNode.style.display='none';$('ruta').style.display='none'});
+ }).catch(function(){$('ruta').style.display='none'});
 })();
 </script></body></html>
