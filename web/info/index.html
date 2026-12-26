@@ -52,8 +52,9 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .ruta .m::before{background:var(--mark)}.ruta .m b{color:var(--mark)}
 .via .mut{color:#ffffffcc;margin-top:4px}
 
-.pon{padding-bottom:30px!important}.pon ol{margin-top:14px;counter-reset:n}.pon li{counter-increment:n;padding:6px 0 6px 34px;position:relative}.pon li::before{content:counter(n);position:absolute;left:0;font-weight:900}
-.pon section{border-top:2px solid var(--ink);padding:18px 0 26px;margin-top:26px}.pon section+section{margin-top:0}
+.pon{padding-bottom:30px!important}.pon section{border-top:2px solid var(--ink);padding:20px 0 34px;margin-top:30px}.pon section+section{margin-top:0}
+.pon h3{font-size:24px;font-weight:900;letter-spacing:-.015em;margin-bottom:8px}.pon dl{margin:16px 0 24px}.pon dt{font-weight:800;margin-top:12px}.pon dd{color:var(--mut)}
+.alt{background:var(--ink);color:var(--bg)}
 .dud{padding-top:0}.dud dl{margin-top:20px}.dud dt{font-weight:800;font-size:19px;padding-top:18px;border-top:1px solid var(--line)}.dud dd{color:var(--mut);padding:4px 0 18px;max-width:38em}
 .fin{background:var(--road);color:#fff;padding:64px 0}.fin h2{margin-bottom:22px}
 footer{padding:28px 0 40px;font-size:15px;color:var(--mut)}footer p+p{margin-top:6px}
@@ -71,7 +72,7 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 .ruta li::after{left:30px;right:14px;top:6px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,#fff 58%,transparent 58%) 0 0/17px 3px round}
 .ruta b{display:block;width:auto;font-size:40px;margin-bottom:6px}
 .via .mut{margin-top:34px}
-.pon .c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-column-gap:40px}.pon section,.pon section+section{margin-top:40px}
+.pon .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column-gap:72px}.pon section,.pon section+section{margin-top:44px;display:flex;flex-direction:column;align-items:flex-start}.pon .btn{margin-top:auto}.pon h3{font-size:28px}
 .dud dl{margin-top:36px}.dud dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-column-gap:40px;border-top:1px solid var(--line)}.dud dt{border:0}.dud dd{padding-top:18px}
 .fin{padding:96px 0}}
 </style></head><body>
@@ -82,7 +83,7 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
    <h1>Reposta donde más te compensa</h1>
    <p class="sub">Surtidor compara los precios oficiales de <span id="n">más de 11.000</span> gasolineras de España y suma lo que gastas en llegar a cada una.</p>
    <a class="btn" href="../">Abrir Surtidor</a>
-   <small>Gratis, sin registro y sin publicidad.</small>
+   <small>Gratis, sin registro y sin publicidad. También hay <a href="#instalar">app para Android</a>.</small>
   </div>
   <div class="totem" aria-label="Precio medio en España"><ul id="tot"><li>95<b>&nbsp;</b></li><li>98<b>&nbsp;</b></li><li>Diésel<b>&nbsp;</b></li><li>GLP<b>&nbsp;</b></li></ul><p id="tp">Precio medio en España, en euros por litro.</p></div>
  </div>
@@ -113,12 +114,17 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  <p class="mut" id="rp"></p>
 </div></section>
 
-<section class="sec pon"><div class="w">
- <h2>Ponla en tu pantalla de inicio</h2>
+<section class="sec pon" id="instalar"><div class="w">
+ <h2>Sin instalar nada, o con la app</h2>
  <div class="c">
-  <section><h3>iPhone</h3><ol><li>Abre Surtidor en Safari</li><li>Pulsa Compartir</li><li>Elige «Añadir a pantalla de inicio»</li></ol></section>
-  <section><h3>Android</h3><ol><li>Abre Surtidor en Chrome</li><li>Pulsa los tres puntos</li><li>Elige «Añadir a pantalla de inicio»</li></ol></section>
-  <section><h3>Ordenador</h3><ol><li>Abre Surtidor en Chrome</li><li>Pulsa el icono de instalar, en la barra de direcciones</li><li>Acepta y queda como un programa más</li></ol></section>
+  <section><h3>Desde el enlace</h3>
+   <p>Funciona en iPhone, Android y ordenador, y siempre tienes la última versión. Si te resulta práctica, déjala en la pantalla de inicio:</p>
+   <dl><dt>iPhone</dt><dd>En Safari, Compartir y «Añadir a pantalla de inicio».</dd><dt>Android</dt><dd>En Chrome, los tres puntos y «Añadir a pantalla de inicio».</dd><dt>Ordenador</dt><dd>En Chrome, el icono de instalar de la barra de direcciones.</dd></dl>
+   <a class="btn" href="../">Abrir Surtidor</a></section>
+  <section><h3>La app para Android</h3>
+   <p>La misma, como archivo instalable. Para Android 7 o posterior; ocupa 0,5&nbsp;MB.</p>
+   <dl><dt>El móvil te avisará</dt><dd>No está en Google Play, así que Android pide permiso para instalarla. Es normal con cualquier app de fuera de la tienda.</dd><dt>Las mejoras no llegan solas</dt><dd>Los precios sí se actualizan. Para tener una versión nueva hay que volver a descargarla aquí.</dd></dl>
+   <a class="btn alt" href="Surtidor.apk" download>Descargar la app (APK)</a></section>
  </div>
 </div></section>
 
