@@ -2,14 +2,16 @@ name: Precios
 on:
   schedule: [{cron: '12,35,52 * * * *'}]
   workflow_dispatch:
+    inputs: {intento: {description: Reintento, default: '0'}}
   push: {branches: [main], paths: ['web/**', 'robot/**', '.github/workflows/precios.yml']}
 permissions: {contents: write, pages: write, id-token: write}
-concurrency: {group: precios, cancel-in-progress: false}
 jobs:
   precios:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    concurrency: {group: precios, cancel-in-progress: false}
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url || steps.p2.outputs.page_url }}'}
+    outputs: {viejo: '${{ steps.r.outputs.viejo }}'}
     steps:
       - uses: actions/checkout@v4
       - id: r
@@ -31,3 +33,15 @@ jobs:
         run: |
           git config user.name "robot"; git config user.email "robot@users.noreply.github.com"
           git add historico && git diff --cached --quiet || { git commit -qm "Precios $(TZ=Europe/Madrid date +%F)"; git pull -q --rebase; git push -q; }
+      - name: Avisar si los precios tienen más de 6 horas
+        if: steps.r.outputs.aviso == 'si' && (inputs.intento || '0') == '0'
+        run: exit 1
+  # si el Ministerio no ha dado precios nuevos, se prueba otra vez en unos minutos (hasta 5 veces por hora)
+  reintento:
+    needs: precios
+    if: always() && needs.precios.outputs.viejo == 'si' && fromJSON(inputs.intento || '0') < 5
+    runs-on: ubuntu-latest
+    permissions: {actions: write}
+    steps:
+      - run: sleep 240 && gh workflow run precios.yml -R "$GITHUB_REPOSITORY" --ref main -f intento=${{ fromJSON(inputs.intento || '0') + 1 }}
+        env: {GH_TOKEN: '${{ github.token }}'}

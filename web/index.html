@@ -515,9 +515,15 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     ls = "no";
     if (!loc) all();
   };
+  // la fecha de los precios es hora peninsular, esté donde esté el móvil
+  const ahora = () => {
+    const p = {};
+    for (const q of new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date())) p[q.type] = +q.value;
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+  };
   const age = () => {
     const m = /(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/.exec(DATA.t);
-    return m ? (Date.now() - new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5])) / 6e4 : 1e9;
+    return m ? (ahora() - Date.UTC(+m[3], m[2] - 1, +m[1], +m[4], +m[5])) / 6e4 : 1e9;
   };
   async function refresh(force) {
     if (busy || !force && age() < (N && N.metered() ? 180 : 65)) return;
@@ -535,6 +541,14 @@ dialog{padding:18px 18px 20px}dialog h2{font-size:21px;margin-bottom:2px}.f{padd
     busy = false;
     all();
   }
+  // con la app abierta, cada 5 minutos se repasan los horarios y, si toca, los precios
+  setInterval(() => {
+    if (document.hidden || touch || $("dlg").open) return;
+    clock();
+    clean();
+    all();
+    refresh(false);
+  }, 3e5);
   $("ref").onclick = () => refresh(true);
   window.onResume = () => {
     clock();
