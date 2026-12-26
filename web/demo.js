@@ -23,7 +23,7 @@
     .then(function(){di('Dices cuántos kilómetros te quedan');return pasoKm()}).then(function(){return espera(1700)})
     .then(function(){di('Comparas las de tu zona');return esconde()}).then(function(){return baja($('.sheet').offsetTop-20)}).then(function(){return espera(1100)})
     .then(function(){return toca(rows('#list .row')[2])}).then(function(){return espera(350)}).then(esconde)
-    .then(function(){di('Al pinchar una, ves qué carburantes tiene y cuánto pagas de más');return baja(0)}).then(function(){return espera(3000)})
+    .then(function(){di('Pinchas una y ves qué carburantes tiene');return baja(0)}).then(function(){return espera(3000)})
     .then(function(){di('Y te lleva hasta ella');return toca($('.go'),false)}).then(function(){return espera(1700)}).then(esconde)
     .then(function(){rows('#fuel button')[0].click();km(60);di('');window.fin&&window.fin()}).then(function(){return espera(700)}).then(vuelta)}
   addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&'pausa'in e.data)stop=e.data.pausa});
