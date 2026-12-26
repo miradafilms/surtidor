@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."; T=$(mktemp -d)
 URL=${URL:-https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls}
+[ "${GITHUB_EVENT_NAME:-}" = push ] && N=2
 OUT=${GITHUB_OUTPUT:-/dev/null}
 # Si el Ministerio no responde se quedan los precios publicados; solo da error (y correo) si ya tienen más de 6 horas
 if ! curl -fsSL --retry ${N:-10} --retry-delay 20 --retry-all-errors --connect-timeout 20 --max-time 60 -o "$T/p.xls" "$URL"; then
