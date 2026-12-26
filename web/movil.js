@@ -2,6 +2,7 @@
 (function(){
   var id=null;
   function ver(){
+    if(location.search==='?demo')return;
     if(!navigator.geolocation){window.onNoLoc&&onNoLoc();return}
     if(id!==null)navigator.geolocation.clearWatch(id);
     id=navigator.geolocation.watchPosition(function(p){var c=p.coords;
