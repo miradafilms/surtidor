@@ -12,7 +12,7 @@
 @font-face{font-family:'Red Hat Display';font-weight:500;src:url(../f500.ttf);font-display:swap}@font-face{font-family:'Red Hat Display';font-weight:700;src:url(../f700.ttf);font-display:swap}@font-face{font-family:'Red Hat Display';font-weight:800;src:url(../f800.ttf);font-display:swap}@font-face{font-family:'Red Hat Display';font-weight:900;src:url(../f900.ttf);font-display:swap}
 :root{color-scheme:light;--bg:#fff;--ink:#101114;--mut:#565961;--line:#e4e4e8;--road:#0f47e6;--deep:#0a34b8;--mark:#ffd60a}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0f12;--ink:#f5f5f6;--mut:#a9acb4;--line:#26282e;--road:#1238b8;--deep:#0b2888}}
-*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}#instalar{scroll-margin-top:28px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}img{display:block;max-width:100%;height:auto}
 a{color:inherit}:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
@@ -23,6 +23,8 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .btn{display:inline-block;background:var(--mark);color:#101114;font-weight:800;font-size:18px;text-decoration:none;padding:15px 26px 16px;border-radius:14px}
 .btn:active{transform:scale(.98)}
 
+.bts{display:flex;flex-wrap:wrap;margin:0 -10px -10px 0}.bts .btn{margin:0 10px 10px 0}.hue{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero small{padding-top:6px}
 .hero{background:var(--road);color:#fff;overflow:hidden}
 .marca{display:flex;align-items:center;font-weight:800;font-size:18px;padding-top:18px}.marca img{width:32px;height:32px;border-radius:8px;margin-right:10px}
 .hero h1{margin-top:44px}.hero .sub{font-size:19px;margin:18px 0 26px;max-width:30em}
@@ -36,11 +38,12 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .totem p{background:var(--deep);padding:2px 26px 22px;font-size:14px;line-height:1.4;color:#ffffffd9}
 
 .sec{padding:72px 0}
-.gana{display:block}
+.gana{padding-top:20px}
 .gana .fig{font-weight:900;font-size:60px;line-height:1;letter-spacing:-.035em;margin:20px 0 14px;white-space:nowrap}
 .gana p{max-width:34em}.mut{color:var(--mut);font-size:16px}.gana .mut{margin-top:14px}
 
-.app{padding-top:0}.app .tel{width:270px;margin:0 auto 44px;border:9px solid #101114;border-radius:38px;overflow:hidden;height:536px;background:var(--road);box-shadow:0 24px 50px -24px #0a1a5088}.tel iframe{display:block;border:0;width:360px;height:740px;transform:scale(.7);transform-origin:0 0;pointer-events:none}
+.app .tel{width:270px;margin:0 auto 44px;border:9px solid #101114;border-radius:38px;overflow:hidden;height:536px;background:var(--road);box-shadow:0 24px 50px -24px #0a1a5088}.tel iframe{display:block;border:0;width:360px;height:740px;transform:scale(.7);transform-origin:0 0;pointer-events:none}
+.pie{text-align:center;max-width:300px;margin:-22px auto 48px}.pie p{font-weight:800;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}.pie button{font:inherit;font-size:15px;color:var(--mut);background:none;border:0;padding:10px 16px;text-decoration:underline;cursor:pointer}
 .app dt{font-weight:800;font-size:19px;margin-top:22px}.app dd{color:var(--mut)}
 
 .via{background:var(--deep);color:#fff;padding:68px 0 60px}.via p{max-width:36em;margin-top:14px;color:#ffffffe6}
@@ -52,10 +55,11 @@ h3{font-weight:800;font-size:19px;line-height:1.25}
 .ruta .m::before{background:var(--mark)}.ruta .m b{color:var(--mark)}
 .via .mut{color:#ffffffcc;margin-top:4px}
 
-.pon{padding-bottom:30px!important}.pon section{border-top:2px solid var(--ink);padding:20px 0 34px;margin-top:30px}.pon section+section{margin-top:0}
+.pon{padding-top:0!important;padding-bottom:30px!important}.pon section{border-top:2px solid var(--ink);padding:20px 0 34px;margin-top:30px}.pon section+section{margin-top:0}
+.ub{max-width:34em;margin-top:16px}.ub b{font-weight:800}
 .pon h3{font-size:24px;font-weight:900;letter-spacing:-.015em;margin-bottom:8px}.pon dl{margin:16px 0 24px}.pon dt{font-weight:800;margin-top:12px}.pon dd{color:var(--mut)}
 .alt{background:var(--ink);color:var(--bg)}
-.dud{padding-top:0}.dud dl{margin-top:20px}.dud dt{font-weight:800;font-size:19px;padding-top:18px;border-top:1px solid var(--line)}.dud dd{color:var(--mut);padding:4px 0 18px;max-width:38em}
+.dud dl{margin-top:20px}.dud dt{font-weight:800;font-size:19px;padding-top:18px;border-top:1px solid var(--line)}.dud dd{color:var(--mut);padding:4px 0 18px;max-width:38em}
 .fin{background:var(--road);color:#fff;padding:64px 0}.fin h2{margin-bottom:22px}
 footer{padding:28px 0 40px;font-size:15px;color:var(--mut)}footer p+p{margin-top:6px}
 
@@ -64,9 +68,9 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-column-gap:72px;align-items:end}
 .hero h1{margin-top:0}.hero .tx{padding:96px 0 84px}.hero .sub{font-size:22px;margin:24px 0 32px}
 .totem{margin:56px 0 0;max-width:none}.totem b{font-size:56px}.totem li{padding:13px 20px 12px;font-size:21px}
-.sec{padding:112px 0}.app{padding-top:0}
+.sec{padding:112px 0}
 .gana .fig{font-size:112px;margin:26px 0 20px}
-.app .w{display:grid;grid-template-columns:320px minmax(0,1fr);grid-column-gap:88px;align-items:center}.app .tel{width:310px;height:618px;margin:0}.tel iframe{transform:scale(.8112)}
+.app .w{display:grid;grid-template-columns:320px minmax(0,1fr);grid-column-gap:88px;align-items:center}.app .tel{width:310px;height:618px;margin:0}.pie{margin:26px 0 0;max-width:310px}.tel iframe{transform:scale(.8112)}
 .via{padding:104px 0 96px}.ruta{display:flex;margin-top:56px}
 .ruta li{flex:1 1 0;display:block;padding:40px 20px 0 0}.ruta li::before{top:0}
 .ruta li::after{left:30px;right:14px;top:6px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,#fff 58%,transparent 58%) 0 0/17px 3px round}
@@ -82,22 +86,16 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
   <div class="tx">
    <h1>Reposta donde más te compensa</h1>
    <p class="sub">Surtidor compara los precios oficiales de <span id="n">más de 11.000</span> gasolineras de España y suma lo que gastas en llegar a cada una.</p>
-   <a class="btn" href="../">Abrir Surtidor</a>
-   <small>Gratis, sin registro y sin publicidad. También hay <a href="#instalar">app para Android</a>.</small>
+   <div class="bts"><a class="btn" href="../">Abrir Surtidor</a><a class="btn hue" href="#instalar">App para Android</a></div>
+   <small>Gratis, sin registro y sin publicidad.</small>
   </div>
   <div class="totem" aria-label="Precio medio en España"><ul id="tot"><li>95<b>&nbsp;</b></li><li>98<b>&nbsp;</b></li><li>Diésel<b>&nbsp;</b></li><li>GLP<b>&nbsp;</b></li></ul><p id="tp">Precio medio en España, en euros por litro.</p></div>
  </div>
 </div></header>
 <main>
-<section class="sec gana"><div class="w">
- <h2>Lo que cambia de una gasolinera a otra</h2>
- <p class="fig" id="dif">&nbsp;</p>
- <p id="dift">Es la diferencia al llenar 50 litros de 95 entre las gasolineras caras y las baratas de España.</p>
- <p class="mut" id="difn"></p>
-</div></section>
-
 <section class="sec app"><div class="w">
- <div class="tel"><iframe src="../?demo" title="Surtidor en un móvil, con los precios de ahora en Pamplona" width="360" height="740" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+ <div class="demo"><div class="tel"><iframe src="../?demo" title="Surtidor en un móvil, con los precios de ahora en Pamplona" width="360" height="740" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+ <div class="pie"><p id="cap">Precios de ahora mismo en Pamplona</p><button id="pau" type="button" hidden>Pausar</button></div></div>
  <div><h2>La respuesta, de un vistazo</h2>
  <dl>
   <dt>Cuenta el viaje</dt><dd>Una gasolinera barata a 20 km puede salir más cara que la de tu barrio. Pones el consumo de tu coche y hace la cuenta.</dd>
@@ -107,15 +105,9 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  </dl></div>
 </div></section>
 
-<section class="via"><div class="w">
- <h2>De viaje, la más barata de cada tramo</h2>
- <p>En marcha, Surtidor mira hacia dónde vas y descarta lo que dejas atrás. Así decides si paras ya o aguantas un poco más.</p>
- <ol class="ruta" id="ruta"></ol>
- <p class="mut" id="rp"></p>
-</div></section>
-
 <section class="sec pon" id="instalar"><div class="w">
  <h2>Sin instalar nada, o con la app</h2>
+ <p class="ub"><b>Acepta la ubicación cuando te la pida.</b> Sin ella no sabe qué gasolineras tienes cerca. Si prefieres no darla, elige tu ciudad en Ajustes.</p>
  <div class="c">
   <section><h3>Desde el enlace</h3>
    <p>Funciona en iPhone, Android y ordenador, y siempre tienes la última versión. Si te resulta práctica, déjala en la pantalla de inicio:</p>
@@ -126,6 +118,20 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
    <dl><dt>El móvil te avisará</dt><dd>No está en Google Play, así que Android pide permiso para instalarla. Es normal con cualquier app de fuera de la tienda.</dd><dt>Las mejoras no llegan solas</dt><dd>Los precios sí se actualizan. Para tener una versión nueva hay que volver a descargarla aquí.</dd></dl>
    <a class="btn alt" href="Surtidor.apk" download>Descargar la app (APK)</a></section>
  </div>
+</div></section>
+
+<section class="sec gana"><div class="w">
+ <h2>Lo que cambia de una gasolinera a otra</h2>
+ <p class="fig" id="dif">&nbsp;</p>
+ <p id="dift">Es la diferencia al llenar 50 litros de 95 entre las gasolineras caras y las baratas de España.</p>
+ <p class="mut" id="difn"></p>
+</div></section>
+
+<section class="via"><div class="w">
+ <h2>De viaje, la más barata de cada tramo</h2>
+ <p>En marcha, Surtidor mira hacia dónde vas y descarta lo que dejas atrás. Así decides si paras ya o aguantas un poco más.</p>
+ <ol class="ruta" id="ruta"></ol>
+ <p class="mut" id="rp"></p>
 </div></section>
 
 <section class="sec dud"><div class="w">
@@ -144,6 +150,9 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 <footer><div class="w"><p>Una app de <a href="https://citusmedia.com">Citus Media</a>, Pamplona. <a href="mailto:info@citusmedia.com">info@citusmedia.com</a></p><p>Precios: Geoportal de Gasolineras, Ministerio para la Transición Ecológica. No la uses conduciendo.</p></div></footer>
 <script>
 (function(){
+ var pau=document.getElementById('pau'),cap=document.getElementById('cap'),qt=false;
+ addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||typeof e.data.surtidor!=='string')return;pau.hidden=false;cap.textContent=e.data.surtidor||'Precios de ahora mismo en Pamplona'});
+ pau.onclick=function(){qt=!qt;pau.textContent=qt?'Seguir':'Pausar';document.querySelector('.tel iframe').contentWindow.postMessage({pausa:qt},location.origin)};
  function $(i){return document.getElementById(i)}
  function num(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'})}
  function pr(v){var q=num(v,3);return q.slice(0,-1)+'<sup>'+q.slice(-1)+'</sup>'}

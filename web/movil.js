@@ -1,5 +1,6 @@
 // Ubicación y copia sin conexión en la versión web (iPhone, ordenador)
 (function(){
+  if(location.search==='?demo'){var s=document.createElement('script');s.src='demo.js';document.body.appendChild(s)}
   var id=null;
   function ver(){
     if(location.search==='?demo')return;
