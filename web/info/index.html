@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Surtidor: la gasolinera que más te compensa</title>
 <meta name="description" content="Precios oficiales de todas las gasolineras de España, contando lo que gastas en llegar. Gratis, sin registro y sin publicidad.">
-<meta name="theme-color" content="#0f47e6"><link rel="icon" href="../icono.png"><link rel="apple-touch-icon" href="../icono.png">
+<meta name="theme-color" content="#0f47e6"><link rel="icon" href="../icono.png"><link rel="manifest" href="../app.webmanifest"><link rel="apple-touch-icon" href="../icono.png">
 <meta property="og:title" content="Surtidor: la gasolinera que más te compensa">
 <meta property="og:description" content="Precios oficiales de toda España, contando el viaje. Gratis y sin registro.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://gasolineras.citusmedia.com/info/"><meta property="og:image" content="https://gasolineras.citusmedia.com/info/compartir.png">
@@ -98,6 +98,22 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
 @media(prefers-reduced-motion:no-preference){#mas svg{animation:baja 1.8s ease-in-out infinite}@keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}}
 .gr{margin-top:16px;font-size:16px;color:#ffffffd9}
 @media(min-width:860px){.bts .hue{display:none}}
+/* cómo guardarla */
+.ir{margin:16px 0 24px}.ir a{font-weight:800}.gua{padding:26px 0 40px;scroll-margin-top:0}
+.tabs{display:flex;margin:22px 0 26px}.tabs button{font:inherit;font-weight:700;font-size:16px;color:inherit;border:0;background:var(--line);border-radius:22px;padding:10px 18px 11px;margin-right:8px;cursor:pointer}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+#ya{border:0;font-family:inherit;cursor:pointer;margin:0 0 26px}
+.pan ol{counter-reset:p}.pan li{counter-increment:p;margin-bottom:30px}.pan li>p{font-weight:700;line-height:1.35;margin-top:14px;padding-left:32px;position:relative}.pan li>p::before{content:counter(p);position:absolute;left:0;top:-3px;font-weight:900;font-size:24px}
+.nota{color:var(--mut);font-size:16px;max-width:44em}
+.dib{height:196px;border-radius:20px;background:#dfe6fb;color:#101114;display:flex;flex-direction:column;justify-content:center;padding:18px;font-size:14px;font-weight:700;line-height:1.3;overflow:hidden}
+.dib svg{width:20px;height:20px;flex:none;fill:currentColor}.dib .l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;align-items:center;background:#fff;border-radius:24px;padding:7px 7px 7px 16px}.bar .u{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.bar .toca{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-left:8px}
+.abajo{margin-top:auto}.toca{background:#ffd60a}
+.menu{background:#fff;border-radius:16px;padding:7px;width:100%;max-width:250px;margin:0 auto}.menu p{display:flex;align-items:center;padding:9px 10px;border-radius:10px;font-weight:500}.menu .toca{font-weight:800}.menu .toca+.toca{margin-top:6px}.menu svg{margin-right:9px}
+.rej{display:grid;grid-template-columns:repeat(4,46px);grid-gap:16px 20px;justify-content:center}.rej i{width:46px;height:46px;border-radius:12px;background:#fff}.rej b{width:46px;position:relative}.rej img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 4px #ffd60a}.rej em{position:absolute;top:52px;left:-20px;right:-20px;text-align:center;font-style:normal;font-size:12px}
+.cx{padding:14px}.cx .ti{font-weight:800;padding:0 4px 6px}.cx .ap,.ven p{display:flex;align-items:center}.cx .ap{padding:4px}.cx img,.ven img{width:28px;height:28px;border-radius:7px;margin-right:9px}.cx .bo{justify-content:flex-end;padding:8px 0 0}.cx .bo span{padding:7px 14px;border-radius:16px}
+.ven{width:100%;max-width:250px;margin:0 auto;border-radius:12px;overflow:hidden;background:#fff}.ven p{background:#0f47e6;color:#fff;padding:8px 10px;font-size:13px}.ven img{width:20px;height:20px}.ven div{height:92px;background:linear-gradient(90deg,#0a34b8 34%,#fff 34%)}
+@media(prefers-color-scheme:dark){.dib{background:#1c2340}.bar,.menu,.ven{color:#101114}.rej em{color:#fff}.rej i{background:#39415f}}
+@media(min-width:860px){.gua{padding:44px 0 60px}.gua h2{max-width:none}.pan ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-column-gap:40px}.pan li{margin-bottom:26px}.dib{height:210px}}
 </style></head><body>
 <header class="hero"><div class="w">
  <div class="marca"><img src="../icono.png" alt="" width="32" height="32">Surtidor</div>
@@ -118,14 +134,23 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  <p class="ub"><b>Acepta la ubicación cuando te la pida.</b> Sin ella no sabe qué gasolineras tienes cerca. Si prefieres no darla, elige tu ciudad en Ajustes.</p>
  <div class="c">
   <section><h3>Desde el enlace</h3>
-   <p>Funciona en iPhone, Android y ordenador, y siempre tienes la última versión. Si te resulta práctica, déjala en la pantalla de inicio:</p>
-   <dl><dt>iPhone</dt><dd>En Safari, Compartir y «Añadir a pantalla de inicio».</dd><dt>Android</dt><dd>En Chrome, los tres puntos y «Añadir a pantalla de inicio».</dd><dt>Ordenador</dt><dd>En Chrome, el icono de instalar de la barra de direcciones.</dd></dl>
+   <p>Funciona en iPhone, Android y ordenador, y siempre tienes la última versión. Si te resulta práctica, guárdala en la pantalla de inicio y la abres con su icono, como cualquier app.</p>
+   <p class="ir"><a href="#guardar">Cómo guardarla, en tres pasos</a></p>
    <a class="btn" href="../">Abrir en el navegador</a></section>
   <section><h3>La app para Android</h3>
    <p>La misma, como archivo instalable. Para Android 7 o posterior; ocupa 0,5&nbsp;MB.</p>
    <dl><dt>El móvil te avisará</dt><dd>No está en Google Play, así que Android pide permiso para instalarla. Es normal con cualquier app de fuera de la tienda.</dd><dt>Las mejoras no llegan solas</dt><dd>Los precios sí se actualizan. Para tener una versión nueva hay que volver a descargarla aquí.</dd></dl>
    <a class="btn alt" href="Surtidor.apk" download>Descargar la app (APK)</a></section>
  </div>
+</div></section>
+
+<section class="sec gua" id="guardar"><div class="w">
+ <h2>Cómo guardarla en tu pantalla de inicio</h2>
+ <div class="tabs" role="tablist" aria-label="Tu aparato"><button role="tab" id="t-ip" aria-controls="p-ip" aria-selected="true">iPhone</button><button role="tab" id="t-an" aria-controls="p-an" aria-selected="false">Android</button><button role="tab" id="t-or" aria-controls="p-or" aria-selected="false">Ordenador</button></div>
+ <button class="btn" id="ya" type="button" hidden>Guardarla ahora</button>
+ <div class="pan" role="tabpanel" id="p-ip" aria-labelledby="t-ip"><ol><li><div class="dib" aria-hidden="true"><div class="abajo"><div class="bar"><span class="u">gasolineras.citusmedia.com</span><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span></div></div></div><p>Abre la app en Safari y toca los tres puntos</p></li><li><div class="dib" aria-hidden="true"><div class="menu"><p class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8 9H6v11h12V9h-2M12 15V3m0 0L8.500 6.500M12 3l3.500 3.500"/></svg>Compartir</p><p class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M5 5h14v14H5zM12 9v6m-3-3h6"/></svg>Añadir a pantalla de inicio</p></div></div><p>Toca Compartir y luego «Añadir a pantalla de inicio»</p></li><li><div class="dib" aria-hidden="true"><div class="rej"><i></i><i></i><i></i><i></i><i></i><b><img src="../icono.png" alt=""><em>Surtidor</em></b><i></i><i></i></div></div><p>Confirma con «Añadir» y ya tienes el icono</p></li></ol><p class="nota">Si ves el botón Compartir, un cuadrado con una flecha hacia arriba, abajo en la pantalla, tócalo directamente. Si no aparece «Añadir a pantalla de inicio», desliza la lista hacia arriba.</p></div>
+ <div class="pan" role="tabpanel" id="p-an" aria-labelledby="t-an" hidden><ol><li><div class="dib" aria-hidden="true"><div class="bar"><span class="u">gasolineras.citusmedia.com</span><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></span></div></div><p>Abre la app en Chrome y toca los tres puntos</p></li><li><div class="dib" aria-hidden="true"><div class="menu"><p>Nueva pestaña</p><p>Historial</p><p class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M5 5h14v14H5zM12 9v6m-3-3h6"/></svg>Añadir a pantalla de inicio</p><p>Compartir</p></div></div><p>Toca «Añadir a pantalla de inicio»</p></li><li><div class="dib" aria-hidden="true"><div class="rej"><i></i><i></i><i></i><i></i><b><img src="../icono.png" alt=""><em>Surtidor</em></b><i></i><i></i><i></i></div></div><p>Confirma y ya tienes el icono</p></li></ol><p class="nota">Según el móvil, puede poner «Instalar aplicación». Es lo mismo.</p></div>
+ <div class="pan" role="tabpanel" id="p-or" aria-labelledby="t-or" hidden><ol><li><div class="dib" aria-hidden="true"><div class="bar an"><span class="u">gasolineras.citusmedia.com</span><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M12 5H4v11h16v-3M9 20h6M16 3v7m0 0-3-3m3 3 3-3"/></svg></span></div></div><p>Abre la app en Chrome o Edge y mira al final de la barra de direcciones</p></li><li><div class="dib" aria-hidden="true"><div class="menu cx"><p class="ti">¿Instalar aplicación?</p><p class="ap"><img src="../icono.png" alt="">Surtidor</p><p class="bo"><span class="toca">Instalar</span><span>Cancelar</span></p></div></div><p>Pulsa ese icono y elige «Instalar»</p></li><li><div class="dib" aria-hidden="true"><div class="ven"><p><img src="../icono.png" alt="">Surtidor</p><div></div></div></div><p>Se abre en su propia ventana, con su icono</p></li></ol><p class="nota">Si no ves el icono, en los tres puntos de Chrome está en «Enviar, guardar y compartir».</p></div>
 </div></section>
 
 <section class="sec app"><div class="w">
@@ -184,5 +209,14 @@ h1{font-size:76px}h2{font-size:48px}body{font-size:19px}
  function mira(){var fin=S[S.length-1].getBoundingClientRect().top<innerHeight-60,movil=innerWidth<860&&pageYOffset>260;b.className=fin||movil?'no':''}
  b.onclick=function(){for(var i=0;i<S.length;i++)if(S[i].getBoundingClientRect().top>120){S[i].scrollIntoView();return}};
  addEventListener('scroll',mira,{passive:true});addEventListener('resize',mira);mira();
+})();
+(function(){
+ var T=[].slice.call(document.querySelectorAll('.tabs button')),ya=document.getElementById('ya'),ev=null,u=navigator.userAgent;
+ function ve(b){T.forEach(function(x){var s=x===b;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s})}
+ T.forEach(function(b,i){b.onclick=function(){ve(b)};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=T[(i+d+T.length)%T.length];ve(n);n.focus()}}});
+ ve(T[/Android/.test(u)?1:/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?0:2]);
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;ya.hidden=false});
+ addEventListener('appinstalled',function(){ya.hidden=true});
+ ya.onclick=function(){if(ev){ev.prompt();ev=null;ya.hidden=true}};
 })();
 </script></body></html>
